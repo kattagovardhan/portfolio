@@ -11,3 +11,9 @@ export type CTAButtonType = {
   variant: "default" | "circle"
   onClick?: () => void
 }
+
+
+export type HeroHighlightsType = {
+  icon: LucideIcon,
+  label : string
+}
