@@ -25,3 +25,10 @@ export type PSCardsType = {
   desc: string
   variant: CubeVariant
 }
+
+export type SolutionItemType = {
+  num: string
+  title: string
+  description: string
+  highlighted?: boolean
+}
