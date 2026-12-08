@@ -12,8 +12,16 @@ export type CTAButtonType = {
   onClick?: () => void
 }
 
-
 export type HeroHighlightsType = {
-  icon: LucideIcon,
-  label : string
+  icon: LucideIcon
+  label: string
+}
+
+export type CubeVariant = "flat" | "elevated" | "stacked"
+
+export type PSCardsType = {
+  num: string
+  title: string
+  desc: string
+  variant: CubeVariant
 }

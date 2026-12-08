@@ -27,7 +27,7 @@ export default function RootLayout({
         outfit.variable
       )}
     >
-      <body className="px-8">
+      <body>
         <NavBar />
         {children}
       </body>
