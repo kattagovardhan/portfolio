@@ -1,6 +1,7 @@
-import Hero from "@/components/sections/hero";
-import ProblemStatement from "@/components/sections/problem-statement";
+import Hero from "@/components/sections/hero"
+import ProblemStatement from "@/components/sections/problem-statement"
 import Solution from "@/components/sections/solution"
+import HowIWorkSection from "@/components/sections/how-i-work"
 
 export default function Page() {
   return (
@@ -8,6 +9,7 @@ export default function Page() {
       <Hero />
       <ProblemStatement />
       <Solution />
+      <HowIWorkSection />
     </main>
   )
 }

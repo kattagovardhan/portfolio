@@ -32,3 +32,10 @@ export type SolutionItemType = {
   description: string
   highlighted?: boolean
 }
+
+export type ProcessStepsTypes = {
+  number: string
+  title: string
+  description: string
+  icon: LucideIcon
+}

@@ -1,10 +1,19 @@
 import {
   HeroHighlightsType,
   NavItem,
+  ProcessStepsTypes,
   PSCardsType,
   SolutionItemType,
 } from "./types"
-import { Laptop, Layers, Sparkles } from "lucide-react"
+import {
+  Laptop,
+  Layers,
+  Sparkles,
+  Code2,
+  Layers3,
+  Rocket,
+  Search,
+} from "lucide-react"
 
 export const Name: string = "Govardhan Katta"
 
@@ -20,7 +29,7 @@ export const heroHighlights: HeroHighlightsType[] = [
   { icon: Sparkles, label: "AI Automations" },
 ]
 
-export const PSCards : PSCardsType[] = [
+export const PSCards: PSCardsType[] = [
   {
     num: "01",
     title: "A website that doesn't convert",
@@ -71,5 +80,36 @@ export const SolutionItem: SolutionItemType[] = [
     title: "Ongoing Support",
     description:
       "Get reliable, long-term support to keep everything running smoothly.",
+  },
+]
+
+export const PROCESS_STEPS: ProcessStepsTypes[] = [
+  {
+    number: "01",
+    title: "Discover",
+    description:
+      "Understand your business, goals, and challenges to make sure we're solving the right problem.",
+    icon: Search,
+  },
+  {
+    number: "02",
+    title: "Plan",
+    description:
+      "Define the requirements, scope, and a clear roadmap for the project.",
+    icon: Layers3,
+  },
+  {
+    number: "03",
+    title: "Build",
+    description:
+      "Design and develop a high-quality solution that's functional, user-friendly, and scalable.",
+    icon: Code2,
+  },
+  {
+    number: "04",
+    title: "Deliver & Support",
+    description:
+      "Launch your product, hand it over, and provide ongoing support to keep it running smoothly.",
+    icon: Rocket,
   },
 ]
