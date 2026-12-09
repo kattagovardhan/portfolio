@@ -4,6 +4,7 @@ import {
   ProcessStepsTypes,
   PSCardsType,
   SolutionItemType,
+  SelectedProject,
 } from "./types"
 import {
   Laptop,
@@ -111,5 +112,45 @@ export const PROCESS_STEPS: ProcessStepsTypes[] = [
     description:
       "Launch your product, hand it over, and provide ongoing support to keep it running smoothly.",
     icon: Rocket,
+  },
+]
+
+// Add a public asset path to `image` when a real project screenshot is available.
+export const selectedProjects: SelectedProject[] = [
+  {
+    id: "northstar",
+    title: "Northstar Studio",
+    category: "Business Website",
+    shortDescription:
+      "A clear, confident digital home for a growing creative practice.",
+    detailedDescription:
+      "A conversion-focused web experience built around strong positioning, thoughtful motion, and an easy path to start a conversation.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "#",
+    caseStudyUrl: "/work",
+  },
+  {
+    id: "fieldnote",
+    title: "Fieldnote",
+    category: "Custom Web Application",
+    shortDescription:
+      "A calmer way for distributed teams to collect and share insight.",
+    detailedDescription:
+      "A focused product interface that turns scattered notes into a useful, searchable source of truth for teams on the move.",
+    technologies: ["React", "Node.js", "PostgreSQL"],
+    liveUrl: "#",
+    caseStudyUrl: "/work",
+  },
+  {
+    id: "relay",
+    title: "Relay Commerce",
+    category: "E-commerce",
+    shortDescription:
+      "A considered storefront designed to make good products easier to discover.",
+    detailedDescription:
+      "A flexible commerce foundation with editorial storytelling, a frictionless purchase path, and a system that can grow with the catalogue.",
+    technologies: ["Next.js", "Shopify", "Motion"],
+    liveUrl: "#",
+    caseStudyUrl: "/work",
   },
 ]

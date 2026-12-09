@@ -39,3 +39,14 @@ export type ProcessStepsTypes = {
   description: string
   icon: LucideIcon
 }
+export type SelectedProject = {
+  id: string
+  title: string
+  category: string
+  shortDescription: string
+  detailedDescription: string
+  image?: string
+  technologies: string[]
+  liveUrl?: string
+  caseStudyUrl?: string
+}
