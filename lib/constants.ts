@@ -5,6 +5,7 @@ import {
   PSCardsType,
   SolutionItemType,
   SelectedProject,
+  ServiceItem,
 } from "./types"
 import {
   Laptop,
@@ -14,6 +15,11 @@ import {
   Layers3,
   Rocket,
   Search,
+  Zap,
+  Headphones,
+  AppWindow,
+  SmartphoneIcon,
+  Wrench,
 } from "lucide-react"
 
 export const Name: string = "Govardhan Katta"
@@ -152,5 +158,44 @@ export const selectedProjects: SelectedProject[] = [
     technologies: ["Next.js", "Shopify", "Motion"],
     liveUrl: "#",
     caseStudyUrl: "/work",
+  },
+]
+
+export const Highlights = [
+  { icon: Zap, label: "Business-focused solutions" },
+  { icon: Code2, label: "Clean, scalable, and reliable" },
+  { icon: Headphones, label: "Ongoing support & maintenance" },
+]
+
+export const Service: ServiceItem[] = [
+  {
+    title: "Landing Pages",
+    description:
+      "High-converting, focused pages to turn visitors into customers.",
+    icon: AppWindow,
+  },
+  {
+    title: "Custom Websites",
+    description:
+      "Tailored, scalable websites that fit your brand and business needs.",
+    icon: Layers,
+  },
+  {
+    title: "App Development",
+    description:
+      "Modern web and mobile applications that solve real business problems.",
+    icon: SmartphoneIcon,
+  },
+  {
+    title: "AI Automation",
+    description:
+      "Automate repetitive work, streamline operations, and save valuable time.",
+    icon: Sparkles,
+  },
+  {
+    title: "Web or App Maintenance",
+    description:
+      "Keep your website or app secure, up-to-date, and running smoothly.",
+    icon: Wrench,
   },
 ]

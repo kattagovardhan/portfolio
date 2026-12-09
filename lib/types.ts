@@ -50,3 +50,9 @@ export type SelectedProject = {
   liveUrl?: string
   caseStudyUrl?: string
 }
+
+export type ServiceItem = {
+  title: string
+  description: string
+  icon: LucideIcon
+}

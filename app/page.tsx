@@ -3,6 +3,7 @@ import ProblemStatement from "@/components/sections/problem-statement"
 import Solution from "@/components/sections/solution"
 import HowIWorkSection from "@/components/sections/how-i-work"
 import SelectedWork from "@/components/sections/selected-work"
+import Services from "@/components/sections/services"
 
 export default function Page() {
   return (
@@ -12,6 +13,7 @@ export default function Page() {
       <Solution />
       <HowIWorkSection />
       <SelectedWork />
+      <Services />
     </main>
   )
 }
