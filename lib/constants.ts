@@ -6,6 +6,7 @@ import {
   SolutionItemType,
   SelectedProject,
   ServiceItem,
+  Answers,
 } from "./types"
 import {
   Laptop,
@@ -199,3 +200,51 @@ export const Service: ServiceItem[] = [
     icon: Wrench,
   },
 ]
+
+export const Options = {
+  service: [
+    { value: "High-Converting Website", label: "High-Converting Website" },
+    { value: "Full-Stack Web App", label: "Full-Stack Web App" },
+    { value: "AI Workflow Automation", label: "AI Workflow Automation" },
+    { value: "Website Redesign & Speed Fix", label: "Redesign & Optimization" },
+  ],
+  stage: [
+    { value: "just an idea right now", label: "Just an idea" },
+    { value: "designs or specs ready", label: "Designs / specs ready" },
+    {
+      value: "an existing product that needs upgrades",
+      label: "Existing site / app",
+    },
+  ],
+  timeline: [
+    { value: "ASAP (within 2 weeks)", label: "ASAP (1–2 weeks)" },
+    { value: "this month", label: "This month" },
+    { value: "flexible / exploring options", label: "Flexible" },
+  ],
+  budget: [
+    { value: "under ₹25,000", label: "Under ₹25,000" },
+    { value: "₹25,000 – ₹75,000", label: "₹25,000 – ₹75,000" },
+    { value: "₹75,000 – ₹1,50,000", label: "₹75,000 – ₹1,50,000" },
+    { value: "₹1,50,000+", label: "₹1,50,000+" },
+    { value: "not sure yet, open to discussing", label: "Not sure yet" },
+  ],
+}
+
+export const EmptyAnswers: Answers = {
+  service: "",
+  stage: "",
+  timeline: "",
+  budget: "",
+}
+
+// Replace with your actual handles / phone number
+export const SocialConfig = {
+  whatsappNumber: "918309520528", // Country code + number, no '+' or spaces
+  linkedinUsername: "govardhan-katta",
+  instagramUsername: "thegovardhankatta",
+}
+
+export const ContactDetails = {
+  phone: "+91 83095 20528",
+  email: "govardhankatta.dev@gmail.com",
+}

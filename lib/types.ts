@@ -56,3 +56,10 @@ export type ServiceItem = {
   description: string
   icon: LucideIcon
 }
+
+export type Answers = {
+  service: string
+  stage: string
+  timeline: string
+  budget: string
+}
