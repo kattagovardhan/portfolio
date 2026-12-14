@@ -23,7 +23,14 @@ import {
   Wrench,
 } from "lucide-react"
 
-export const Name: string = "Govardhan Katta"
+export const PersonalDetails = {
+  Name: "Govardhan Katta",
+  phone: "+91 83095 20528",
+  email: "govardhankatta.dev@gmail.com",
+  whatsappNumber: "918309520528",
+  linkedinUsername: "govardhan-katta",
+  instagramUsername: "thegovardhankatta",
+}
 
 export const NavItems: NavItem[] = [
   { name: "Home", url: "/" },
@@ -237,14 +244,39 @@ export const EmptyAnswers: Answers = {
   budget: "",
 }
 
-// Replace with your actual handles / phone number
-export const SocialConfig = {
-  whatsappNumber: "918309520528", // Country code + number, no '+' or spaces
-  linkedinUsername: "govardhan-katta",
-  instagramUsername: "thegovardhankatta",
-}
-
-export const ContactDetails = {
-  phone: "+91 83095 20528",
-  email: "govardhankatta.dev@gmail.com",
-}
+export const FooterGroups = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "My work", href: "#work" },
+      { label: "How I work", href: "#how-i-work" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { label: "Web development", href: "#contact" },
+      { label: "Custom applications", href: "#contact" },
+      { label: "AI automation", href: "#contact" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      {
+        label: "LinkedIn",
+        href: `https://www.linkedin.com/in/${PersonalDetails.linkedinUsername}/`,
+      },
+      {
+        label: "Instagram",
+        href: `https://ig.me/m/${PersonalDetails.instagramUsername}`,
+      },
+      { label: "Start a project", href: "#contact" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [{ label: "Privacy Policy", href: "/privacy-policy" }],
+  },
+]

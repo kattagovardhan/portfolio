@@ -1,6 +1,6 @@
 "use client"
 
-import { Name, NavItems } from "@/lib/constants"
+import { NavItems, PersonalDetails } from "@/lib/constants"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import CTAButton from "./common/cta-button"
@@ -22,7 +22,7 @@ export default function NavBar() {
   return (
     <nav className="fixed top-6 left-1/2 z-50 flex w-[90%] max-w-6xl -translate-x-1/2 items-center justify-between">
       <Link href="/" className={navPillStyles}>
-        <h1 className="text-xl">{Name}</h1>
+        <h1 className="text-xl">{PersonalDetails.Name}</h1>
       </Link>
 
       <ul className={`${navPillStyles} gap-2 text-foreground/60`}>

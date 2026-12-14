@@ -1,43 +1,8 @@
 import Link from "next/link"
 
-import { ContactDetails, Name, SocialConfig } from "@/lib/constants"
+import { FooterGroups, PersonalDetails } from "@/lib/constants"
 
-const footerGroups = [
-  {
-    title: "Explore",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "My work", href: "#work" },
-      { label: "How I work", href: "#how-i-work" },
-    ],
-  },
-  {
-    title: "Services",
-    links: [
-      { label: "Web development", href: "#contact" },
-      { label: "Custom applications", href: "#contact" },
-      { label: "AI automation", href: "#contact" },
-    ],
-  },
-  {
-    title: "Connect",
-    links: [
-      {
-        label: "LinkedIn",
-        href: `https://www.linkedin.com/in/${SocialConfig.linkedinUsername}/`,
-      },
-      {
-        label: "Instagram",
-        href: `https://ig.me/m/${SocialConfig.instagramUsername}`,
-      },
-      { label: "Start a project", href: "#contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [{ label: "Privacy Policy", href: "/privacy-policy" }],
-  },
-]
+
 
 export default function Footer() {
   return (
@@ -49,23 +14,23 @@ export default function Footer() {
               href="/"
               className="font-serif text-3xl font-bold tracking-tight text-primary"
             >
-              {Name}
+              {PersonalDetails.Name}
             </Link>
 
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-md">
+            <p className="sm:text-md mt-5 text-base leading-relaxed text-muted-foreground">
               I design and develop high-performing websites, applications, and
               AI automations that help businesses grow.
             </p>
 
             <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs text-muted-foreground sm:text-sm">
               <p>
-                &copy; {new Date().getFullYear()} {Name}
+                &copy; {new Date().getFullYear()} {PersonalDetails.Name}
               </p>
               <a
-                href={`mailto:${ContactDetails.email}`}
+                href={`mailto:${PersonalDetails.email}`}
                 className="transition-colors hover:text-foreground"
               >
-                {ContactDetails.email}
+                {PersonalDetails.email}
               </a>
             </div>
           </div>
@@ -74,7 +39,7 @@ export default function Footer() {
             aria-label="Footer navigation"
             className="flex flex-wrap gap-x-12 gap-y-10"
           >
-            {footerGroups.map((group) => (
+            {FooterGroups.map((group) => (
               <div key={group.title}>
                 <h3 className="mb-8 text-xs font-bold tracking-[0.14em] text-primary uppercase">
                   {group.title}

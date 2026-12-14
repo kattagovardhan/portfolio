@@ -12,16 +12,9 @@ import {
   RotateCcw,
 } from "lucide-react"
 import { Instagram, Linkedin } from "reicon-react"
-import {
-  ContactDetails,
-  EmptyAnswers,
-  Name,
-  Options,
-  SocialConfig,
-} from "@/lib/constants"
+import { PersonalDetails, EmptyAnswers, Options } from "@/lib/constants"
 import { Answers } from "@/lib/types"
 import { defineStepper } from "@stepperize/react"
-
 
 const contactFlow = defineStepper([
   {
@@ -84,7 +77,7 @@ export default function Contact() {
   ) => {
     if (platform === "whatsapp") {
       window.open(
-        `https://wa.me/${SocialConfig.whatsappNumber}?text=${encodedMessage}`,
+        `https://wa.me/${PersonalDetails.whatsappNumber}?text=${encodedMessage}`,
         "_blank",
         "noopener,noreferrer"
       )
@@ -95,8 +88,8 @@ export default function Contact() {
 
     const url =
       platform === "linkedin"
-        ? `https://www.linkedin.com/in/${SocialConfig.linkedinUsername}/`
-        : `https://ig.me/m/${SocialConfig.instagramUsername}`
+        ? `https://www.linkedin.com/in/${PersonalDetails.linkedinUsername}/`
+        : `https://ig.me/m/${PersonalDetails.instagramUsername}`
 
     window.open(url, "_blank", "noopener,noreferrer")
   }
@@ -134,23 +127,23 @@ export default function Contact() {
                 Contact details
               </p>
               <p className="mt-2 text-lg font-semibold">
-                {Name}
+                {PersonalDetails.Name}
               </p>
             </div>
             <a
-              href={"tel:" + SocialConfig.whatsappNumber}
+              href={"tel:" + PersonalDetails.whatsappNumber}
               className="group flex w-fit items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               <Phone className="size-4 text-primary" />
-              <span>{ContactDetails.phone}</span>
+              <span>{PersonalDetails.phone}</span>
               <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
             </a>
             <a
-              href={"mailto:" + ContactDetails.email}
+              href={"mailto:" + PersonalDetails.email}
               className="group flex w-fit items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               <Mail className="size-4 text-primary" />
-              <span>{ContactDetails.email}</span>
+              <span>{PersonalDetails.email}</span>
               <ArrowUpRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
             </a>
           </div>
@@ -158,7 +151,7 @@ export default function Contact() {
             <a
               href={
                 "https://www.linkedin.com/in/" +
-                SocialConfig.linkedinUsername +
+                PersonalDetails.linkedinUsername +
                 "/"
               }
               target="_blank"
@@ -169,7 +162,7 @@ export default function Contact() {
               <Linkedin className="size-4" />
             </a>
             <a
-              href={"https://ig.me/m/" + SocialConfig.instagramUsername}
+              href={"https://ig.me/m/" + PersonalDetails.instagramUsername}
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
