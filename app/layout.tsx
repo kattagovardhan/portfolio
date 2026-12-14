@@ -3,6 +3,7 @@ import { Geist_Mono, Outfit } from "next/font/google"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import NavBar from "@/components/navbar"
+import Footer from "../components/ui/footer"
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body>
         <NavBar />
         {children}
+        <Footer />
       </body>
     </html>
   )
