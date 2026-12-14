@@ -109,11 +109,11 @@ export default function Contact() {
         <div>
           <div className="mb-6 flex items-center gap-3">
             <span className="h-0.5 w-6 bg-primary" />
-            <span className="text-xs font-bold tracking-[0.14em] text-primary uppercase">
+            <span className="font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
               Get in touch
             </span>
           </div>
-          <h2 className="max-w-xl font-serif text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl">
+          <h2 className="max-w-xl font-sans text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl">
             Let&apos;s build something{" "}
             <span className="text-primary">worth talking about.</span>
           </h2>
@@ -123,7 +123,7 @@ export default function Contact() {
           </p>
           <div className="mt-10 space-y-5 border-t border-border pt-7">
             <div>
-              <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
+              <p className="font-mono text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
                 Contact details
               </p>
               <p className="mt-2 text-lg font-semibold">
@@ -285,7 +285,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => handleSocialRedirect("whatsapp")}
-                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    className="flex w-full items-center justify-center gap-2.5 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     <MessageCircle className="h-4 w-4" />
                     Send directly on WhatsApp
@@ -295,7 +295,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={() => handleSocialRedirect("linkedin")}
-                      className="flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-muted"
+                      className="flex items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-muted"
                     >
                       <Linkedin className="h-4 w-4 text-primary" />
                       LinkedIn
@@ -304,7 +304,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={() => handleSocialRedirect("instagram")}
-                      className="flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-muted"
+                      className="flex items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-muted"
                     >
                       <Instagram className="h-4 w-4 text-foreground" />
                       Instagram

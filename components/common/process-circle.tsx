@@ -52,7 +52,7 @@ export default function ProcessCircle() {
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center px-[17%] text-center">
         <motion.p
-          className="mb-5 text-[0.65rem] font-semibold tracking-[0.28em] text-primary uppercase sm:text-xs"
+          className="mb-5 font-mono text-[0.65rem] font-semibold tracking-[0.28em] text-primary uppercase sm:text-xs"
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -61,7 +61,7 @@ export default function ProcessCircle() {
           How I Work
         </motion.p>
         <motion.h2
-          className="font-serif text-3xl leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem]"
+          className="font-sans text-3xl leading-[1.12] font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem]"
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

@@ -10,11 +10,11 @@ export default function Services() {
           <div className="flex flex-col lg:col-span-4">
             <div className="mb-6 flex items-center gap-3">
               <span className="h-0.5 w-6 bg-primary" />
-              <span className="text-xs font-bold tracking-[0.14em] text-primary uppercase">
+              <span className="font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
                 Services
               </span>
             </div>
-            <h2 className="font-serif text-4xl leading-[1.1] font-bold tracking-tight text-foreground sm:text-[2.75rem]">
+            <h2 className="font-sans text-4xl leading-[1.1] font-bold tracking-tight text-foreground sm:text-[2.75rem]">
               What I can
               <br />
               build for you
@@ -38,7 +38,7 @@ export default function Services() {
               ))}
             </ul>
             <div className="mt-10">
-              <p className="mb-3.5 text-sm font-bold tracking-[0.12em] text-foreground/75 uppercase">
+              <p className="mb-3.5 font-mono text-sm font-bold tracking-[0.12em] text-foreground/75 uppercase">
                 Tech I work with
               </p>
               <div className="flex flex-wrap items-center gap-2.5">

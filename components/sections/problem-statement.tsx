@@ -14,13 +14,13 @@ export default function ProblemStatement() {
         {/* Eyebrow */}
         <div className="mb-4 flex items-center gap-3">
           <span className="h-0.5 w-6 bg-[#1D4ED8]" />
-          <span className="text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase">
+          <span className="font-mono text-xs font-semibold tracking-wider text-[#1D4ED8] uppercase">
             THE CHALLENGE
           </span>
         </div>
 
         {/* Headline */}
-        <h2 className="max-w-2xl font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        <h2 className="max-w-2xl font-sans text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Your business deserves better than a website that{" "}
           <span className="text-[#1D4ED8]">just exists.</span>
         </h2>
@@ -37,7 +37,7 @@ export default function ProblemStatement() {
               className="flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-[#FCFBF9] p-7 shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#1D4ED8]/30"
             >
               <div>
-                <span className="inline-block rounded-md bg-[#1D4ED8]/10 px-2.5 py-1 text-xs font-bold text-[#1D4ED8]">
+                <span className="inline-block rounded-md bg-[#1D4ED8]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#1D4ED8]">
                   {card.num}
                 </span>
                 <h3 className="mt-4 text-xl font-bold text-foreground">

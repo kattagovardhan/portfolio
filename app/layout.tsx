@@ -1,15 +1,20 @@
-import { Geist_Mono, Outfit } from "next/font/google"
+import localFont from "next/font/local"
 
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import NavBar from "@/components/navbar"
 import Footer from "../components/ui/footer"
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-sans" })
+const plusJakartaSans = localFont({
+  src: "./fonts/PlusJakartaSans-VariableFont_wght.ttf",
+  variable: "--font-sans",
+  weight: "200 800",
+})
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
+const jetBrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-VariableFont_wght.ttf",
   variable: "--font-mono",
+  weight: "100 800",
 })
 
 export default function RootLayout({
@@ -23,9 +28,9 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "antialiased",
-        fontMono.variable,
+        plusJakartaSans.variable,
+        jetBrainsMono.variable,
         "font-sans",
-        outfit.variable
       )}
     >
       <body>

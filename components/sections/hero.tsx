@@ -12,15 +12,15 @@ export default function Hero() {
       <HeroBackground />
 
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center pt-28 pb-10">
-        <div className="flex max-w-xl flex-col gap-8">
-          <p className="text-sm tracking-[0.3em] uppercase text-foreground/40">
+        <div className="flex max-w-xl flex-col gap-4">
+          <p className="font-mono text-sm tracking-[0.3em] uppercase text-foreground/40">
             Web Developer & AI Automation Builder
           </p>
-          <h1 className="font-serif text-4xl leading-12">
+          <h1 className="font-sans text-4xl leading-12 font-semibold tracking-tight">
             Websites, Web & Mobile Applications, AI Automations for{" "}
-            <span>Growing Businesses</span>.
+            <span className="text-primary">Growing Businesses</span>.
           </h1>
-          <p className="">
+          <p className="text-foreground/40 font-semibold">
             I design and Develop high-performing digital solutions that help
             businesses establish their online presence, streamline operations
             and grow.

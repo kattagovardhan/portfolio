@@ -95,11 +95,11 @@ export default function SelectedWork() {
       <div className="sticky top-0 flex min-h-screen items-center py-24">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-[0.72fr_1.55fr_0.7fr] lg:items-center lg:gap-14">
           <div className="self-center">
-            <p className="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-primary uppercase">
+            <p className="mb-5 flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.24em] text-primary uppercase">
               <span className="h-px w-6 bg-primary" />
               Selected Work
             </p>
-            <h2 className="max-w-sm font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl">
+            <h2 className="max-w-sm font-sans text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
               Real solutions for{" "}
               <span className="text-primary">real businesses</span>.
             </h2>
@@ -135,7 +135,7 @@ export default function SelectedWork() {
                 <ProjectPreview project={project} />
                 <div className="mt-7 grid gap-5 border-t border-foreground/10 pt-5 sm:grid-cols-[1fr_auto] sm:items-start">
                   <div>
-                    <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+                    <p className="font-mono text-xs font-semibold tracking-[0.18em] text-primary uppercase">
                       {project.category}
                     </p>
                     <h3 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -185,7 +185,7 @@ export default function SelectedWork() {
                         className={`absolute top-1.5 left-[-1.35rem] h-1.5 w-1.5 rounded-full transition-all ${active ? "scale-125 bg-primary" : "bg-foreground/20 group-hover:bg-foreground/50"}`}
                       />
                       <span
-                        className={`block text-xs font-medium tracking-wider ${active ? "text-primary" : "text-muted-foreground"}`}
+                        className={`block font-mono text-xs font-medium tracking-wider ${active ? "text-primary" : "text-muted-foreground"}`}
                       >
                         0{index + 1}
                       </span>

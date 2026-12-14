@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="max-w-115">
             <Link
               href="/"
-              className="font-serif text-3xl font-bold tracking-tight text-primary"
+              className="font-sans text-3xl font-bold tracking-tight text-primary"
             >
               {PersonalDetails.Name}
             </Link>
@@ -41,7 +41,7 @@ export default function Footer() {
           >
             {FooterGroups.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-8 text-xs font-bold tracking-[0.14em] text-primary uppercase">
+                <h3 className="mb-8 font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
                   {group.title}
                 </h3>
 
@@ -50,7 +50,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-base whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-primary"
+                        className=" whitespace-nowrap text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
                       >
                         {link.label}
                       </Link>
