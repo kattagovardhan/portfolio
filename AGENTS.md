@@ -1,9 +1,57 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Repository Guide (`govardhan-portfolio`)
 
-# This is NOT the Next.js you know
+Personal portfolio site built with Next.js `16.4.6` (App Router), React `19.3.1`, TypeScript `5`, Tailwind CSS v4, and shadcn/ui (`base-maia` style over `@base-ui/react`).
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Project Overview & Key Directories
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+- `app/` — App Router entry (`layout.tsx`, `page.tsx`, `globals.css`, `favicon.ico`) and self-hosted variable fonts in `app/fonts/` (`Plus Jakarta Sans`, `JetBrains Mono`).
+- `components/` — Top-level UI shell (`initial-loader.tsx`, `navbar.tsx`, `theme-provider.tsx`).
+- `components/sections/` — Landing page sections (`hero.tsx`, `problem-statement.tsx`, `solution.tsx`, `how-i-work.tsx`, `selected-work.tsx`, `services.tsx`, `contact.tsx`).
+- `components/common/` — Shared visual/interactive elements (`cta-button.tsx`, `hero-background.tsx`, `IsometricCubes.tsx`, `PerspectiveGrid.tsx`, `process-circle.tsx`, `process-steps.tsx`).
+- `components/ui/` — shadcn/ui primitives (`badge.tsx`, `button.tsx`), `animated-theme-toggler.tsx`, and `footer.tsx`.
+- `lib/` — Centralized portfolio content and options (`constants.ts`), shared TypeScript types (`types.ts`), and class-name helper (`utils.ts`).
+- `hooks/` — Custom React hooks (currently empty; contains `.gitkeep`).
+- `public/` — Static assets (currently `hero_background.webp`).
 
-<!-- END:nextjs-agent-rules -->
+## Verified Commands
+
+Package manager: `npm` (`package-lock.json` is committed).
+
+- **Install dependencies:** `npm install`
+- **Development server:** `npm run dev` (`next dev`)
+- **Production build:** `npm run build` (`next build`)
+- **Start production server:** `npm run start` (`next start`)
+- **Lint:** `npm run lint` (`eslint` via `eslint.config.mjs`)
+- **Format:** `npm run format` (`prettier --write "**/*.{ts,tsx}"`)
+- **Typecheck:** `npm run typecheck` (`tsc --noEmit`)
+- **Add shadcn/ui components:** `npx shadcn@latest add <component>` (configured in `components.json` with `@magicui` registry)
+- **Test:** **TODO** — No test runner or `test` script is configured in `package.json`.
+
+## Coding Conventions, Naming Patterns & Error Handling
+
+- **TypeScript & Imports:** `strict: true` (`tsconfig.json`). Use the `@/*` path alias (`@/components`, `@/components/ui`, `@/lib`, `@/hooks`).
+- **Formatting (`.prettierrc`):** No semicolons, double quotes, 2-space indent, ES5 trailing commas, 80-column print width, LF line endings, and `prettier-plugin-tailwindcss` targeting `app/globals.css` with `cn` and `cva`.
+- **Linting (`eslint.config.mjs`):** Uses `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript`.
+- **RSC vs. Client Components:** Components default to Server Components (`rsc: true` in `components.json`). Add `"use client"` only when using React hooks, browser APIs, `motion`, or `@stepperize/react`.
+- **Naming Patterns:**
+  - Files in `app/`, `components/`, and `lib/` predominantly use `kebab-case` (`problem-statement.tsx`, `cta-button.tsx`); two existing files in `components/common/` use `PascalCase` (`IsometricCubes.tsx`, `PerspectiveGrid.tsx`).
+  - Components are `PascalCase` (typically `export default function`).
+  - Types live in `lib/types.ts` as `PascalCase` `type` aliases; portfolio data/copy belongs in `lib/constants.ts`.
+- **Styling:** Tailwind CSS v4 tokens are defined in `app/globals.css`; merge class names with `cn` from `@/lib/utils`.
+- **Error Handling:** Browser-only APIs degrade gracefully using local `try/catch` or `.catch(() => {})` (e.g., clipboard writes in `components/sections/contact.tsx`, View Transitions in `components/ui/animated-theme-toggler.tsx`). **TODO:** Define API/error-boundary conventions (`error.tsx`, route handlers) if backend endpoints are added.
+
+## Boundaries & Do-Not-Touch Areas
+
+- **Next.js Agent Rules Block:** Keep `<!-- BEGIN:nextjs-agent-rules -->` through `<!-- END:nextjs-agent-rules -->` intact in `AGENTS.md`; `next dev` regenerates it automatically. `CLAUDE.md` references `@AGENTS.md`.
+- **Generated / Ignored Artifacts:** Do not manually edit `.next/`, `out/`, `build/`, `node_modules/`, `next-env.d.ts`, `tsconfig.tsbuildinfo`, or `package-lock.json`.
+- **Font Licenses:** Keep `app/fonts/PlusJakartaSans-OFL.txt` and `app/fonts/JetBrainsMono-OFL.txt` alongside the font files.
+- **Secrets & Env Files:** `.env*` and `*.pem` are gitignored (`.gitignore`). Never commit credentials or environment files (**TODO:** document required env vars if any are introduced).
+- **Migrations / Database:** None in this repository (**TODO:** add boundary rules if a database is introduced).
+
+## Verification Before Finishing a Task
+
+1. Run `npm run typecheck` and confirm zero TypeScript errors.
+2. Run `npm run lint` and confirm zero ESLint errors/warnings.
+3. Run `npm run format` (or ensure `.ts`/`.tsx` changes conform to `.prettierrc`).
+4. Run `npm run build` when modifying pages, layouts, routing, assets, or Next.js configuration.
+5. **TODO:** Run automated unit/E2E tests once a test suite is added.
