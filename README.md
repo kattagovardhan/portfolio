@@ -8,7 +8,7 @@ Personal portfolio website for **Govardhan Katta** (Web Developer & AI Automatio
 
 - **Landing Architecture:** Structured around seven core sections—Hero, Problem Statement, Solution, How I Work, Selected Work, Services, and Contact.
 - **Interactive Project Brief Flow:** A 5-step guided intake form powered by `@stepperize/react` (`service` → `stage` → `timeline` → `budget` → `connect`) that builds a personalized inquiry message and routes directly to WhatsApp, LinkedIn, Instagram, or clipboard copy.
-- **Initial Loader & Motion:** Custom entry loader (`InitialLoader`) and animated UI elements powered by `motion`, `tw-animate-css`, and custom perspective/isometric visual components.
+- **Motion & Visual Effects:** Animated UI elements powered by `motion`, `tw-animate-css`, and custom perspective/isometric visual components.
 - **Local Variable Fonts:** Self-hosted `Plus Jakarta Sans` (`--font-sans`) and `JetBrains Mono` (`--font-mono`) via `next/font/local`.
 - **Centralized Content Config:** Personal details, navigation links, services, process steps, and project case studies are managed from `lib/constants.ts`.
 
@@ -34,13 +34,12 @@ Personal portfolio website for **Govardhan Katta** (Web Developer & AI Automatio
 ├── app/
 │   ├── fonts/               # Local Plus Jakarta Sans & JetBrains Mono fonts + licenses
 │   ├── globals.css          # Tailwind CSS v4 theme variables & design tokens
-│   ├── layout.tsx           # Root layout, font variables, loader, navbar, footer
+│   ├── layout.tsx           # Root layout, font variables, navbar, footer
 │   └── page.tsx             # Home page composing all portfolio sections
 ├── components/
 │   ├── common/              # Shared visuals & UI (CTA button, hero background, grids, process steps)
 │   ├── sections/            # Page sections (hero, problem-statement, solution, how-i-work, selected-work, services, contact)
 │   ├── ui/                  # shadcn/ui primitives, footer, animated theme toggler
-│   ├── initial-loader.tsx   # Initial page load progress overlay
 │   ├── navbar.tsx           # Floating pill navigation bar
 │   └── theme-provider.tsx   # Theme context wrapper
 ├── lib/

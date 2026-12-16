@@ -4,7 +4,6 @@ import "./globals.css"
 import { cn } from "@/lib/utils"
 import NavBar from "@/components/navbar"
 import Footer from "../components/ui/footer"
-import InitialLoader from "@/components/initial-loader"
 
 const plusJakartaSans = localFont({
   src: "./fonts/PlusJakartaSans-VariableFont_wght.ttf",
@@ -35,7 +34,6 @@ export default function RootLayout({
       )}
     >
       <body>
-        <InitialLoader />
         <NavBar />
         {children}
         <Footer />

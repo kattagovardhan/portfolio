@@ -5,7 +5,7 @@ Personal portfolio site built with Next.js `16.4.6` (App Router), React `19.3.1`
 ## Project Overview & Key Directories
 
 - `app/` — App Router entry (`layout.tsx`, `page.tsx`, `globals.css`, `favicon.ico`) and self-hosted variable fonts in `app/fonts/` (`Plus Jakarta Sans`, `JetBrains Mono`).
-- `components/` — Top-level UI shell (`initial-loader.tsx`, `navbar.tsx`, `theme-provider.tsx`).
+- `components/` — Top-level UI shell (`navbar.tsx`, `theme-provider.tsx`).
 - `components/sections/` — Landing page sections (`hero.tsx`, `problem-statement.tsx`, `solution.tsx`, `how-i-work.tsx`, `selected-work.tsx`, `services.tsx`, `contact.tsx`).
 - `components/common/` — Shared visual/interactive elements (`cta-button.tsx`, `hero-background.tsx`, `IsometricCubes.tsx`, `PerspectiveGrid.tsx`, `process-circle.tsx`, `process-steps.tsx`).
 - `components/ui/` — shadcn/ui primitives (`badge.tsx`, `button.tsx`), `animated-theme-toggler.tsx`, and `footer.tsx`.
@@ -42,7 +42,7 @@ Package manager: `npm` (`package-lock.json` is committed).
 
 ## Boundaries & Do-Not-Touch Areas
 
-- **Next.js Agent Rules Block:** Keep `<!-- BEGIN:nextjs-agent-rules -->` through `<!-- END:nextjs-agent-rules -->` intact in `AGENTS.md`; `next dev` regenerates it automatically. `CLAUDE.md` references `@AGENTS.md`.
+- **Next.js Agent Rules Block:** Keep `<!-- BEGIN:nextjs-agent-rules -->` through `<!-- END:nextjs-agent-rules -->` intact in `AGENTS.md` if present; `next dev` generates it automatically.
 - **Generated / Ignored Artifacts:** Do not manually edit `.next/`, `out/`, `build/`, `node_modules/`, `next-env.d.ts`, `tsconfig.tsbuildinfo`, or `package-lock.json`.
 - **Font Licenses:** Keep `app/fonts/PlusJakartaSans-OFL.txt` and `app/fonts/JetBrainsMono-OFL.txt` alongside the font files.
 - **Secrets & Env Files:** `.env*` and `*.pem` are gitignored (`.gitignore`). Never commit credentials or environment files (**TODO:** document required env vars if any are introduced).
