@@ -4,6 +4,13 @@ import "./globals.css"
 import { cn } from "@/lib/utils"
 import NavBar from "@/components/navbar"
 import Footer from "../components/ui/footer"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Govardhan Katta — Web Developer & AI Automation Builder",
+  description:
+    "I design and develop high-performing websites, web & mobile applications, and AI automations for growing businesses.",
+}
 
 const plusJakartaSans = localFont({
   src: "./fonts/PlusJakartaSans-VariableFont_wght.ttf",
