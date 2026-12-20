@@ -34,7 +34,7 @@ export const PersonalDetails = {
 
 export const NavItems: NavItem[] = [
   { name: "Home", url: "/" },
-  { name: "Service", url: "/service" },
+  { name: "Services", url: "/service" },
   { name: "Work", url: "/work" },
 ]
 

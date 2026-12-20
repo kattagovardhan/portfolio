@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { selectedProjects } from "@/lib/constants"
 import {
   gsap,
+  MOTION,
   prefersReducedMotion,
   scrollToTarget,
   ScrollTrigger,
@@ -83,17 +84,17 @@ export default function SelectedWork() {
             autoAlpha: 1,
             y: 0,
             scale: 1,
-            duration: 0.25,
-            ease: "power2.out",
+            duration: 0.2,
+            ease: MOTION.ease,
             overwrite: true,
           })
           return
         }
         gsap.to(card, {
           autoAlpha: 0,
-          y: -10,
-          duration: 0.2,
-          ease: "power1.in",
+          y: -8,
+          duration: 0.15,
+          ease: MOTION.ease,
           overwrite: true,
           onComplete: () => setShownIndex(next),
         })
@@ -130,8 +131,8 @@ export default function SelectedWork() {
           autoAlpha: 1,
           y: 0,
           scale: 1,
-          duration: 0.38,
-          ease: "power2.out",
+          duration: 0.3,
+          ease: MOTION.ease,
           overwrite: true,
           clearProps: "transform",
         }

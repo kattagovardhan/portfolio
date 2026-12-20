@@ -31,13 +31,27 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         if (!root) return
 
         // One section per idle task, top to bottom: hydration stays short and
-        // no single setup task blocks the main thread for long. Everything
-        // set up here is off-screen at load, so the deferral isn't visible.
+        // no single setup task blocks the main thread for long. Content that
+        // is already on screen when its section is set up (reload mid-page,
+        // a /#contact deep link) is left in its final state, so the deferral
+        // never hides and replays something the visitor is reading.
         const setupSection = (section: HTMLElement) => {
           const q = (selector: string) =>
             gsap.utils.toArray<HTMLElement>(selector, section)
 
-          q("[data-split]").forEach((heading) => {
+          // Reads first, then writes, so this task forces at most one layout.
+          // Anything at or above its trigger line (`top 85%`, MOTION.start;
+          // `top 75%` for vertical rules) is skipped.
+          const viewport = window.innerHeight
+          const below = (el: HTMLElement, ratio = 0.85) =>
+            el.getBoundingClientRect().top > viewport * ratio
+          const splits = q("[data-split]").filter((el) => below(el))
+          const rules = q("[data-rule]").filter((el) =>
+            below(el, el.dataset.rule === "top" ? 0.75 : 0.85)
+          )
+          const reveals = q("[data-reveal]").filter((el) => below(el))
+
+          splits.forEach((heading) => {
             SplitText.create(heading, {
               ...SPLIT_WORDS,
               onSplit: (self) =>
@@ -68,7 +82,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             })
           })
 
-          q("[data-rule]").forEach((rule) => {
+          rules.forEach((rule) => {
             const edge = rule.dataset.rule || "left"
             const vertical = edge === "top"
             gsap.from(rule, {
@@ -84,7 +98,6 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
             })
           })
 
-          const reveals = q("[data-reveal]")
           if (reveals.length) {
             gsap.set(reveals, { autoAlpha: 0, y: MOTION.distance })
             ScrollTrigger.batch(reveals, {

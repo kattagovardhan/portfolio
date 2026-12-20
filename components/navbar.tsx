@@ -21,25 +21,28 @@ export default function NavBar() {
       // Entrance runs in CSS on first paint ([data-nav-intro], globals.css).
       mm.add(MOTION_OK, () => {
         // Tuck away while scrolling down, return on any scroll up. Always
-        // shown near the top and whenever focus moves into the nav.
-        const hide = gsap.to(nav, {
-          yPercent: -200,
-          duration: 0.45,
-          ease: MOTION.easeInOut,
-          paused: true,
-        })
+        // shown near the top and whenever focus moves into the nav. Each change
+        // is its own ease-out tween; overwrite retargets mid-motion.
+        let tucked = false
+        const setTucked = (next: boolean) => {
+          if (next === tucked) return
+          tucked = next
+          gsap.to(nav, {
+            yPercent: next ? -200 : 0,
+            duration: next ? 0.3 : 0.25,
+            ease: MOTION.ease,
+            overwrite: true,
+          })
+        }
 
         ScrollTrigger.create({
           start: 0,
           end: "max",
-          onUpdate: (self) => {
-            const tucked = self.direction === 1 && self.scroll() > 120
-            if (tucked) hide.play()
-            else hide.reverse()
-          },
+          onUpdate: (self) =>
+            setTucked(self.direction === 1 && self.scroll() > 120),
         })
 
-        const show = () => hide.reverse()
+        const show = () => setTucked(false)
         nav.addEventListener("focusin", show)
         return () => nav.removeEventListener("focusin", show)
       })
@@ -78,7 +81,7 @@ export default function NavBar() {
               <Link
                 href={item.url}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium transition duration-300 hover:text-foreground ${
+                className={`relative flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium transition-colors hover:text-foreground ${
                   isActive ? "bg-foreground/10 text-primary" : ""
                 } `}
               >

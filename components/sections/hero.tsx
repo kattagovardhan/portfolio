@@ -29,7 +29,7 @@ export default function Hero() {
     <section className="min-h-screen w-full overflow-hidden">
       <HeroBackground />
 
-      <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center pt-28 pb-10">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pt-28 pb-10">
         <div className="flex max-w-xl flex-col gap-4">
           <p
             data-intro
@@ -63,7 +63,7 @@ export default function Hero() {
             style={delay(380)}
             className="font-semibold text-foreground/40"
           >
-            I design and Develop high-performing digital solutions that help
+            I design and develop high-performing digital solutions that help
             businesses establish their online presence, streamline operations
             and grow.
           </p>
