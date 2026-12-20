@@ -6,15 +6,18 @@ export default function ProcessSteps({
 }) {
   const Icon = step.icon
   return (
-    <li data-reveal className="relative flex gap-4 sm:gap-5">
-      <div className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-background text-primary sm:size-14">
+    <li data-step className="relative flex gap-4 sm:gap-5">
+      <div
+        data-step-icon
+        className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-background text-primary sm:size-14"
+      >
         <Icon
           aria-hidden="true"
           className="size-5 sm:size-6"
           strokeWidth={1.6}
         />
       </div>
-      <div className="pt-0.5">
+      <div data-step-text className="pt-0.5">
         <p className="text-xs font-semibold tracking-[0.16em] text-primary">
           {step.number}
         </p>

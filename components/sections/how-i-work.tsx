@@ -1,6 +1,7 @@
 import ProcessCircle from "../common/process-circle"
 import { PROCESS_STEPS } from "@/lib/constants"
 import ProcessSteps from "../common/process-steps"
+import ProcessTimeline from "../common/process-timeline"
 
 export default function HowIWorkSection() {
   return (
@@ -10,12 +11,7 @@ export default function HowIWorkSection() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
         <ProcessCircle />
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            data-rule="top"
-            className="absolute top-7 bottom-7 left-6 w-px bg-foreground/15 sm:left-7"
-          />
+        <ProcessTimeline>
           <ol
             className="flex flex-col gap-9 sm:gap-10"
             aria-label="Development process"
@@ -24,7 +20,7 @@ export default function HowIWorkSection() {
               <ProcessSteps key={step.number} step={step} />
             ))}
           </ol>
-        </div>
+        </ProcessTimeline>
       </div>
     </section>
   )
