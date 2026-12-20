@@ -40,6 +40,13 @@ export default function RootLayout({
         "font-sans"
       )}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
+      </head>
       <body>
         <NavBar />
         {children}

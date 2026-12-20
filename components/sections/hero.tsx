@@ -1,10 +1,10 @@
 import { MoveUpRight } from "lucide-react"
 import CTAButton from "../common/cta-button"
 import HeroBackground from "../common/hero-background"
+import HeroReveal from "../common/hero-reveal"
 import { Button } from "../ui/button"
 import Link from "next/link"
 import { heroHighlights } from "@/lib/constants"
-
 
 export default function Hero() {
   return (
@@ -12,20 +12,26 @@ export default function Hero() {
       <HeroBackground />
 
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center pt-28 pb-10">
-        <div className="flex max-w-xl flex-col gap-4">
-          <p className="font-mono text-sm tracking-[0.3em] uppercase text-foreground/40">
+        <HeroReveal className="flex max-w-xl flex-col gap-4">
+          <p
+            data-hero-reveal
+            className="font-mono text-sm tracking-[0.3em] text-foreground/40 uppercase"
+          >
             Web Developer & AI Automation Builder
           </p>
-          <h1 className="font-sans text-4xl leading-12 font-semibold tracking-tight">
+          <h1
+            data-hero-reveal
+            className="font-sans text-4xl leading-12 font-semibold tracking-tight"
+          >
             Websites, Web & Mobile Applications, AI Automations for{" "}
             <span className="text-primary">Growing Businesses</span>.
           </h1>
-          <p className="text-foreground/40 font-semibold">
+          <p data-hero-reveal className="font-semibold text-foreground/40">
             I design and Develop high-performing digital solutions that help
             businesses establish their online presence, streamline operations
             and grow.
           </p>
-          <div className="flex gap-4">
+          <div data-hero-reveal className="flex gap-4">
             <CTAButton
               text="Start a Project"
               variant="circle"
@@ -42,7 +48,10 @@ export default function Hero() {
               </Button>
             </Link>
           </div>
-          <div className="flex w-fit items-center divide-x divide-foreground/20">
+          <div
+            data-hero-reveal
+            className="flex w-fit items-center divide-x divide-foreground/20"
+          >
             {heroHighlights.map(({ icon: Icon, label }) => (
               <div
                 key={label}
@@ -53,7 +62,7 @@ export default function Hero() {
               </div>
             ))}
           </div>
-        </div>
+        </HeroReveal>
       </div>
     </section>
   )

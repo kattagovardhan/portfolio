@@ -14,6 +14,7 @@ import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { selectedProjects } from "@/lib/constants"
+import { scrollToTarget } from "@/lib/gsap"
 
 function ProjectPreview({
   project,
@@ -79,10 +80,10 @@ export default function SelectedWork() {
     const section = sectionRef.current
     if (!section) return
     const distance = section.offsetHeight - window.innerHeight
-    window.scrollTo({
-      top: section.offsetTop + (distance * index) / selectedProjects.length + 2,
-      behavior: reducedMotion ? "auto" : "smooth",
-    })
+    scrollToTarget(
+      section.offsetTop + (distance * index) / selectedProjects.length + 2,
+      0.8
+    )
   }
 
   return (
@@ -96,19 +97,26 @@ export default function SelectedWork() {
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-[0.72fr_1.55fr_0.7fr] lg:items-center lg:gap-14">
           <div className="self-center">
             <p className="mb-5 flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.24em] text-primary uppercase">
-              <span className="h-px w-6 bg-primary" />
+              <span data-rule className="h-px w-6 bg-primary" />
               Selected Work
             </p>
-            <h2 className="max-w-sm font-sans text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl">
+            <h2
+              data-split
+              className="max-w-sm font-sans text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl"
+            >
               Real solutions for{" "}
               <span className="text-primary">real businesses</span>.
             </h2>
-            <p className="mt-6 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base">
+            <p
+              data-reveal
+              className="mt-6 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base"
+            >
               A selection of projects that showcase how I transform ideas into
               thoughtful websites, custom applications, and digital experiences.
             </p>
             <Link
               href="/work"
+              data-reveal
               className="group mt-8 inline-flex items-center gap-3 pb-2 text-sm font-semibold transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               <Button className={"h-12 px-8"}>
@@ -118,7 +126,8 @@ export default function SelectedWork() {
             </Link>
           </div>
 
-          <div className="min-w-0">
+          {/* GSAP animates this wrapper; motion owns the inner card swap. */}
+          <div data-reveal className="min-w-0">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={project.id}
@@ -174,7 +183,7 @@ export default function SelectedWork() {
               {selectedProjects.map((item, index) => {
                 const active = index === activeIndex
                 return (
-                  <li key={item.id}>
+                  <li key={item.id} data-reveal>
                     <button
                       type="button"
                       onClick={() => goToProject(index)}
