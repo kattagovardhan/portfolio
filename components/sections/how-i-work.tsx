@@ -1,14 +1,8 @@
-"use client"
-
-import { motion, useReducedMotion } from "motion/react"
 import ProcessCircle from "../common/process-circle"
 import { PROCESS_STEPS } from "@/lib/constants"
 import ProcessSteps from "../common/process-steps"
 
-
-
 export default function HowIWorkSection() {
-  const reduceMotion = useReducedMotion()
   return (
     <section
       id="how-i-work"
@@ -19,17 +13,17 @@ export default function HowIWorkSection() {
         <div className="relative">
           <div
             aria-hidden="true"
+            data-rule="top"
             className="absolute top-7 bottom-7 left-6 w-px bg-foreground/15 sm:left-7"
           />
-          <motion.ol
+          <ol
             className="flex flex-col gap-9 sm:gap-10"
-            initial={reduceMotion ? false : undefined}
             aria-label="Development process"
           >
-            {PROCESS_STEPS.map((step, index) => (
-              <ProcessSteps key={step.number} step={step} index={index} />
+            {PROCESS_STEPS.map((step) => (
+              <ProcessSteps key={step.number} step={step} />
             ))}
-          </motion.ol>
+          </ol>
         </div>
       </div>
     </section>
