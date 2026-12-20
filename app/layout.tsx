@@ -13,15 +13,17 @@ export const metadata: Metadata = {
 }
 
 const plusJakartaSans = localFont({
-  src: "./fonts/PlusJakartaSans-VariableFont_wght.ttf",
+  src: "./fonts/PlusJakartaSans-VariableFont_wght.latin.woff2",
   variable: "--font-sans",
   weight: "200 800",
 })
 
 const jetBrainsMono = localFont({
-  src: "./fonts/JetBrainsMono-VariableFont_wght.ttf",
+  src: "./fonts/JetBrainsMono-VariableFont_wght.latin.woff2",
   variable: "--font-mono",
   weight: "100 800",
+  // Only used for small labels: don't compete with the hero for bandwidth.
+  preload: false,
 })
 
 export default function RootLayout({
@@ -40,13 +42,6 @@ export default function RootLayout({
         "font-sans"
       )}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-      </head>
       <body>
         <NavBar />
         {children}

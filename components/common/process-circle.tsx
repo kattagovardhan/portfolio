@@ -1,58 +1,10 @@
-"use client"
+import ScrollWordReveal from "./scroll-word-reveal"
 
-import { useRef } from "react"
-import { gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap"
-
-// The heading is tied to scroll position (scrubbed): it reveals word by word
-// as you scroll down and hides again as you scroll back up. The circle itself
-// still fades in once via the page-level `data-reveal`.
+// The circle fades in once via the page-level `data-reveal`; the heading's
+// scrubbed word reveal lives in the ScrollWordReveal client shell.
 export default function ProcessCircle() {
-  const root = useRef<HTMLDivElement>(null)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-
-      mm.add(MOTION_OK, () => {
-        const eyebrow = root.current?.querySelector("[data-eyebrow]")
-        const heading = root.current?.querySelector("h2")
-        if (!eyebrow || !heading) return
-
-        SplitText.create(heading, {
-          type: "words",
-          onSplit: (self) =>
-            gsap
-              .timeline({
-                defaults: { ease: "power2.out" },
-                scrollTrigger: {
-                  trigger: root.current,
-                  start: "top 75%",
-                  end: "center 55%",
-                  scrub: 0.6,
-                },
-              })
-              .fromTo(
-                eyebrow,
-                { autoAlpha: 0, y: 10 },
-                { autoAlpha: 1, y: 0, duration: 0.4 }
-              )
-              .fromTo(
-                self.words,
-                { autoAlpha: 0, y: "0.35em" },
-                { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.12 },
-                0.15
-              ),
-        })
-      })
-
-      return () => mm.revert()
-    },
-    { scope: root }
-  )
-
   return (
-    <div
-      ref={root}
+    <ScrollWordReveal
       data-reveal
       className="relative mx-auto aspect-square w-[min(78vw,31rem)] max-w-full"
     >
@@ -108,6 +60,6 @@ export default function ProcessCircle() {
           <span className="text-primary">reality.</span>
         </h2>
       </div>
-    </div>
+    </ScrollWordReveal>
   )
 }

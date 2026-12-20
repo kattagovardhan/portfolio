@@ -1,10 +1,28 @@
 import { MoveUpRight } from "lucide-react"
 import CTAButton from "../common/cta-button"
 import HeroBackground from "../common/hero-background"
-import HeroReveal from "../common/hero-reveal"
 import { Button } from "../ui/button"
 import Link from "next/link"
 import { heroHighlights } from "@/lib/constants"
+import { Fragment, type CSSProperties } from "react"
+
+// Intro delay for a [data-intro] element (see globals.css).
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
+
+// Headline words, server-rendered into masks so the CSS intro can rise them
+// word by word from first paint with no JavaScript.
+const HEADLINE: { text: string; primary?: boolean; after?: string }[] = [
+  { text: "Websites," },
+  { text: "Web" },
+  { text: "&" },
+  { text: "Mobile" },
+  { text: "Applications," },
+  { text: "AI" },
+  { text: "Automations" },
+  { text: "for" },
+  { text: "Growing", primary: true },
+  { text: "Businesses", primary: true, after: "." },
+]
 
 export default function Hero() {
   return (
@@ -12,26 +30,44 @@ export default function Hero() {
       <HeroBackground />
 
       <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center pt-28 pb-10">
-        <HeroReveal className="flex max-w-xl flex-col gap-4">
+        <div className="flex max-w-xl flex-col gap-4">
           <p
-            data-hero-reveal
+            data-intro
+            style={delay(100)}
             className="font-mono text-sm tracking-[0.3em] text-foreground/40 uppercase"
           >
             Web Developer & AI Automation Builder
           </p>
-          <h1
-            data-hero-reveal
-            className="font-sans text-4xl leading-12 font-semibold tracking-tight"
-          >
-            Websites, Web & Mobile Applications, AI Automations for{" "}
-            <span className="text-primary">Growing Businesses</span>.
+          <h1 className="font-sans text-4xl leading-12 font-semibold tracking-tight">
+            {HEADLINE.map((word, i) => (
+              <Fragment key={word.text}>
+                <span className="intro-word-mask">
+                  <span
+                    className="intro-word"
+                    style={{ "--i": i } as CSSProperties}
+                  >
+                    {word.primary ? (
+                      <span className="text-primary">{word.text}</span>
+                    ) : (
+                      word.text
+                    )}
+                    {word.after}
+                  </span>
+                </span>
+                {i < HEADLINE.length - 1 && " "}
+              </Fragment>
+            ))}
           </h1>
-          <p data-hero-reveal className="font-semibold text-foreground/40">
+          <p
+            data-intro
+            style={delay(380)}
+            className="font-semibold text-foreground/40"
+          >
             I design and Develop high-performing digital solutions that help
             businesses establish their online presence, streamline operations
             and grow.
           </p>
-          <div data-hero-reveal className="flex gap-4">
+          <div data-intro style={delay(480)} className="flex gap-4">
             <CTAButton
               text="Start a Project"
               variant="circle"
@@ -49,7 +85,8 @@ export default function Hero() {
             </Link>
           </div>
           <div
-            data-hero-reveal
+            data-intro
+            style={delay(560)}
             className="flex w-fit items-center divide-x divide-foreground/20"
           >
             {heroHighlights.map(({ icon: Icon, label }) => (
@@ -62,7 +99,7 @@ export default function Hero() {
               </div>
             ))}
           </div>
-        </HeroReveal>
+        </div>
       </div>
     </section>
   )

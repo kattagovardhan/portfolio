@@ -32,7 +32,7 @@ Package manager: `npm` (`package-lock.json` is committed).
 - **TypeScript & Imports:** `strict: true` (`tsconfig.json`). Use the `@/*` path alias (`@/components`, `@/components/ui`, `@/lib`, `@/hooks`).
 - **Formatting (`.prettierrc`):** No semicolons, double quotes, 2-space indent, ES5 trailing commas, 80-column print width, LF line endings, and `prettier-plugin-tailwindcss` targeting `app/globals.css` with `cn` and `cva`.
 - **Linting (`eslint.config.mjs`):** Uses `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript`.
-- **RSC vs. Client Components:** Components default to Server Components (`rsc: true` in `components.json`). Add `"use client"` only when using React hooks, browser APIs, `motion`, or `@stepperize/react`.
+- **RSC vs. Client Components:** Components default to Server Components (`rsc: true` in `components.json`). Add `"use client"` only when using React hooks, browser APIs, GSAP (`@/lib/gsap`), or `@stepperize/react`. For animated static markup, keep the markup a Server Component and wrap it in a thin client motion shell (e.g. `cube-float.tsx`, `scroll-word-reveal.tsx`, `process-timeline.tsx`) or use the `data-split` / `data-reveal` / `data-rule` / `data-drift` attributes handled by `hooks/use-page-motion.ts`.
 - **Naming Patterns:**
   - Files in `app/`, `components/`, and `lib/` predominantly use `kebab-case` (`problem-statement.tsx`, `cta-button.tsx`); two existing files in `components/common/` use `PascalCase` (`IsometricCubes.tsx`, `PerspectiveGrid.tsx`).
   - Components are `PascalCase` (typically `export default function`).

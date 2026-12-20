@@ -18,23 +18,8 @@ export default function NavBar() {
       if (!nav) return
       const mm = gsap.matchMedia()
 
+      // Entrance runs in CSS on first paint ([data-nav-intro], globals.css).
       mm.add(MOTION_OK, () => {
-        // Entrance: the three pills drop in just after the hero eyebrow.
-        // fromTo because CSS hides them before hydration (globals.css).
-        gsap.fromTo(
-          nav.children,
-          { autoAlpha: 0, y: -16 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            ease: MOTION.ease,
-            stagger: MOTION.stagger,
-            delay: 0.25,
-            clearProps: "transform",
-          }
-        )
-
         // Tuck away while scrolling down, return on any scroll up. Always
         // shown near the top and whenever focus moves into the nav.
         const hide = gsap.to(nav, {
@@ -69,7 +54,7 @@ export default function NavBar() {
     rounded-full px-5
     border border-foreground/10
     bg-background/50
-    backdrop-blur-xl
+    backdrop-blur-md sm:backdrop-blur-xl
     shadow-sm
     transition-[background-color,border-color,box-shadow] duration-300
   `
@@ -77,7 +62,7 @@ export default function NavBar() {
   return (
     <nav
       ref={navRef}
-      data-nav-reveal
+      data-nav-intro
       className="fixed top-6 left-1/2 z-50 flex w-[90%] max-w-6xl -translate-x-1/2 items-center justify-between"
     >
       <Link href="/" className={navPillStyles}>
@@ -93,7 +78,7 @@ export default function NavBar() {
               <Link
                 href={item.url}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium transition-all duration-300 hover:text-foreground ${
+                className={`relative flex h-9 items-center justify-center rounded-full px-4 text-sm font-medium transition duration-300 hover:text-foreground ${
                   isActive ? "bg-foreground/10 text-primary" : ""
                 } `}
               >

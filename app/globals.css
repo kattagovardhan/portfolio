@@ -143,32 +143,82 @@
  * CSS smooth scrolling would fight it and ScrollTrigger.
  */
 
-/* SplitText line masks: room for descenders/ascenders on tight leading. */
-.split-line-mask {
+/* SplitText word masks: room for descenders/ascenders on tight leading. */
+.split-word-mask {
   padding-block: 0.1em;
   margin-block: -0.1em;
 }
 
 /*
- * Intro start states (hero copy, navbar pills, hero background zoom). Applied
- * before hydration only when JS is running (the `js` class is set inline in
- * app/layout.tsx) and motion is allowed, so there is no flash before GSAP
- * takes over. The failsafe makes items visible if the bundle never hydrates.
+ * Above-the-fold intro (hero copy, headline words, navbar pills, hero
+ * background zoom) runs in pure CSS so it starts on first paint instead of
+ * waiting for JavaScript to hydrate. That keeps LCP close to FCP.
+ * Only opacity and transform are animated (compositor-only), and the fill
+ * mode is `backwards`, so nothing lingers once an animation ends.
+ * Delays come from the `--d` / `--i` custom properties set in the markup.
  */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-hero-reveal],
-  .js [data-nav-reveal] > * {
-    visibility: hidden;
-    animation: hero-reveal-failsafe 0s 2.5s forwards;
-  }
+.intro-word-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+  vertical-align: top;
+}
 
-  .js [data-hero-settle] {
+.intro-word {
+  display: inline-block;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--intro-y, 20px));
+  }
+}
+
+@keyframes intro-word-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes intro-settle {
+  from {
     transform: scale(1.08);
   }
 }
 
-@keyframes hero-reveal-failsafe {
-  to {
-    visibility: visible;
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro],
+  [data-nav-intro] > * {
+    animation: intro-rise 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  [data-nav-intro] > * {
+    --intro-y: -16px;
+    animation-duration: 0.8s;
+  }
+
+  [data-nav-intro] > :nth-child(1) {
+    --d: 250ms;
+  }
+
+  [data-nav-intro] > :nth-child(2) {
+    --d: 330ms;
+  }
+
+  [data-nav-intro] > :nth-child(3) {
+    --d: 410ms;
+  }
+
+  .intro-word {
+    animation: intro-word-rise 0.9s cubic-bezier(0.215, 0.61, 0.355, 1)
+      backwards;
+    animation-delay: calc(180ms + var(--i, 0) * 45ms);
+  }
+
+  [data-hero-settle] {
+    animation: intro-settle 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
   }
 }

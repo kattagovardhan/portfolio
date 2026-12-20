@@ -3,18 +3,17 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, ExternalLink } from "lucide-react"
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from "motion/react"
 import { useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { selectedProjects } from "@/lib/constants"
-import { scrollToTarget } from "@/lib/gsap"
+import {
+  gsap,
+  prefersReducedMotion,
+  scrollToTarget,
+  ScrollTrigger,
+  useGSAP,
+} from "@/lib/gsap"
 
 function ProjectPreview({
   project,
@@ -60,22 +59,88 @@ function ProjectPreview({
 
 export default function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null)
-  const reducedMotion = useReducedMotion()
+  const cardRef = useRef<HTMLDivElement>(null)
+  // activeIndex follows the scroll position and drives the project list;
+  // shownIndex is the card on screen, which swaps after its exit animation.
   const [activeIndex, setActiveIndex] = useState(0)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  })
+  const [shownIndex, setShownIndex] = useState(0)
+  const activeRef = useRef(0)
+  const shownRef = useRef(0)
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const nextIndex = Math.min(
-      selectedProjects.length - 1,
-      Math.floor(progress * selectedProjects.length)
-    )
-    setActiveIndex((current) => (current === nextIndex ? current : nextIndex))
-  })
+  useGSAP(
+    (_context, contextSafe) => {
+      // Exit the current card, then swap. Reduced motion swaps instantly.
+      const swapTo = contextSafe!((next: number) => {
+        setActiveIndex(next)
+        const card = cardRef.current
+        if (!card || prefersReducedMotion()) {
+          setShownIndex(next)
+          return
+        }
+        if (next === shownRef.current) {
+          // Scrolled back before the exit finished: bring the card back.
+          gsap.to(card, {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.25,
+            ease: "power2.out",
+            overwrite: true,
+          })
+          return
+        }
+        gsap.to(card, {
+          autoAlpha: 0,
+          y: -10,
+          duration: 0.2,
+          ease: "power1.in",
+          overwrite: true,
+          onComplete: () => setShownIndex(next),
+        })
+      })
 
-  const project = selectedProjects[activeIndex]
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) => {
+          const next = Math.min(
+            selectedProjects.length - 1,
+            Math.floor(self.progress * selectedProjects.length)
+          )
+          if (next === activeRef.current) return
+          activeRef.current = next
+          swapTo(next)
+        },
+      })
+    },
+    { scope: sectionRef }
+  )
+
+  // Enter the newly shown card.
+  useGSAP(
+    () => {
+      if (shownIndex === shownRef.current) return
+      shownRef.current = shownIndex
+      if (prefersReducedMotion() || !cardRef.current) return
+      gsap.fromTo(
+        cardRef.current,
+        { autoAlpha: 0, y: 12, scale: 0.985 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.38,
+          ease: "power2.out",
+          overwrite: true,
+          clearProps: "transform",
+        }
+      )
+    },
+    { dependencies: [shownIndex], scope: sectionRef }
+  )
+
+  const project = selectedProjects[shownIndex]
   const goToProject = (index: number) => {
     const section = sectionRef.current
     if (!section) return
@@ -126,53 +191,41 @@ export default function SelectedWork() {
             </Link>
           </div>
 
-          {/* GSAP animates this wrapper; motion owns the inner card swap. */}
+          {/* The page reveal animates this wrapper; the card swap animates
+              the inner card, so the two never share an element. */}
           <div data-reveal className="min-w-0">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={project.id}
-                initial={
-                  reducedMotion ? false : { opacity: 0, y: 12, scale: 0.985 }
-                }
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reducedMotion ? undefined : { opacity: 0, y: -10 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.38,
-                  ease: "easeOut",
-                }}
-              >
-                <ProjectPreview project={project} />
-                <div className="mt-7 grid gap-5 border-t border-foreground/10 pt-5 sm:grid-cols-[1fr_auto] sm:items-start">
-                  <div>
-                    <p className="font-mono text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-semibold tracking-tight">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-                      {project.shortDescription}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-                    {project.technologies.map((tech) => (
-                      <Badge variant={"secondary"} key={tech}>
-                        {tech}
-                      </Badge>
-                    ))}
-                    <Button variant={"outline"}>
-                      <Link
-                        href={project.caseStudyUrl ?? "/work"}
-                        className="flex items-center gap-1 text-sm font-medium hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                      >
-                        View project <ExternalLink className="size-3.5" />
-                      </Link>
-                    </Button>
-                  </div>
+            <div ref={cardRef}>
+              <ProjectPreview project={project} />
+              <div className="mt-7 grid gap-5 border-t border-foreground/10 pt-5 sm:grid-cols-[1fr_auto] sm:items-start">
+                <div>
+                  <p className="font-mono text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+                    {project.shortDescription}
+                  </p>
                 </div>
-                <p className="sr-only">{project.detailedDescription}</p>
-              </motion.div>
-            </AnimatePresence>
+                <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
+                  {project.technologies.map((tech) => (
+                    <Badge variant={"secondary"} key={tech}>
+                      {tech}
+                    </Badge>
+                  ))}
+                  <Button variant={"outline"}>
+                    <Link
+                      href={project.caseStudyUrl ?? "/work"}
+                      className="flex items-center gap-1 text-sm font-medium hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    >
+                      View project <ExternalLink className="size-3.5" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+              <p className="sr-only">{project.detailedDescription}</p>
+            </div>
           </div>
 
           <nav
@@ -191,7 +244,7 @@ export default function SelectedWork() {
                       className="group relative w-full text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                       <span
-                        className={`absolute top-1.5 left-[-1.35rem] h-1.5 w-1.5 rounded-full transition-all ${active ? "scale-125 bg-primary" : "bg-foreground/20 group-hover:bg-foreground/50"}`}
+                        className={`absolute top-1.5 left-[-1.35rem] h-1.5 w-1.5 rounded-full transition ${active ? "scale-125 bg-primary" : "bg-foreground/20 group-hover:bg-foreground/50"}`}
                       />
                       <span
                         className={`block font-mono text-xs font-medium tracking-wider ${active ? "text-primary" : "text-muted-foreground"}`}

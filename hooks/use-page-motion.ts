@@ -5,16 +5,19 @@ import {
   MOTION_OK,
   scrollToTarget,
   ScrollTrigger,
-  SPLIT_LINES,
+  SPLIT_WORDS,
   SplitText,
   useGSAP,
+  whenIdle,
 } from "@/lib/gsap"
 
 /**
  * Page-wide scroll reveals, driven by data attributes so sections can stay
  * Server Components. Everything plays once and is reverted on unmount.
  *
- * - `data-split`             heading lines rise out of a mask
+ * - `data-split`             heading words rise out of their masks
+ * - `data-drift="12"`        decoration sinks by that yPercent while its
+ *                            section scrolls away (scrubbed)
  * - `data-rule="left|right|top"` accent rule draws in from that edge
  * - `data-reveal`            fades/lifts in, batched with its neighbours
  */
@@ -23,62 +26,95 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
     () => {
       const mm = gsap.matchMedia()
 
-      mm.add(MOTION_OK, () => {
-        const q = (selector: string) =>
-          gsap.utils.toArray<HTMLElement>(selector, scope.current)
+      mm.add(MOTION_OK, (context) => {
+        const root = scope.current
+        if (!root) return
 
-        q("[data-split]").forEach((heading) => {
-          SplitText.create(heading, {
-            ...SPLIT_LINES,
-            onSplit: (self) =>
-              gsap.from(self.lines, {
-                yPercent: 110,
-                duration: 0.9,
-                ease: MOTION.ease,
-                stagger: 0.1,
-                scrollTrigger: {
-                  trigger: heading,
-                  start: MOTION.start,
-                  once: true,
-                },
-              }),
+        // One section per idle task, top to bottom: hydration stays short and
+        // no single setup task blocks the main thread for long. Everything
+        // set up here is off-screen at load, so the deferral isn't visible.
+        const setupSection = (section: HTMLElement) => {
+          const q = (selector: string) =>
+            gsap.utils.toArray<HTMLElement>(selector, section)
+
+          q("[data-split]").forEach((heading) => {
+            SplitText.create(heading, {
+              ...SPLIT_WORDS,
+              onSplit: (self) =>
+                gsap.from(self.words, {
+                  yPercent: 110,
+                  duration: 0.8,
+                  ease: MOTION.ease,
+                  stagger: 0.04,
+                  scrollTrigger: {
+                    trigger: heading,
+                    start: MOTION.start,
+                    once: true,
+                  },
+                }),
+            })
           })
-        })
 
-        q("[data-rule]").forEach((rule) => {
-          const edge = rule.dataset.rule || "left"
-          const vertical = edge === "top"
-          gsap.from(rule, {
-            [vertical ? "scaleY" : "scaleX"]: 0,
-            transformOrigin: edge,
-            duration: vertical ? 1.4 : 0.8,
-            ease: MOTION.easeInOut,
-            scrollTrigger: {
-              trigger: rule,
-              start: vertical ? "top 75%" : MOTION.start,
+          q("[data-drift]").forEach((layer) => {
+            gsap.to(layer, {
+              yPercent: Number(layer.dataset.drift) || 12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: layer.closest("section") ?? layer,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            })
+          })
+
+          q("[data-rule]").forEach((rule) => {
+            const edge = rule.dataset.rule || "left"
+            const vertical = edge === "top"
+            gsap.from(rule, {
+              [vertical ? "scaleY" : "scaleX"]: 0,
+              transformOrigin: edge,
+              duration: vertical ? 1.4 : 0.8,
+              ease: MOTION.easeInOut,
+              scrollTrigger: {
+                trigger: rule,
+                start: vertical ? "top 75%" : MOTION.start,
+                once: true,
+              },
+            })
+          })
+
+          const reveals = q("[data-reveal]")
+          if (reveals.length) {
+            gsap.set(reveals, { autoAlpha: 0, y: MOTION.distance })
+            ScrollTrigger.batch(reveals, {
+              start: MOTION.start,
               once: true,
-            },
-          })
-        })
-
-        const reveals = q("[data-reveal]")
-        if (reveals.length) {
-          gsap.set(reveals, { autoAlpha: 0, y: MOTION.distance })
-          ScrollTrigger.batch(reveals, {
-            start: MOTION.start,
-            once: true,
-            onEnter: (batch) =>
-              gsap.to(batch, {
-                autoAlpha: 1,
-                y: 0,
-                duration: MOTION.duration,
-                ease: MOTION.ease,
-                stagger: MOTION.stagger,
-                overwrite: true,
-                clearProps: "transform",
-              }),
-          })
+              onEnter: (batch) =>
+                gsap.to(batch, {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: MOTION.duration,
+                  ease: MOTION.ease,
+                  stagger: MOTION.stagger,
+                  overwrite: true,
+                  clearProps: "transform",
+                }),
+            })
+          }
         }
+
+        const queue = gsap.utils.toArray<HTMLElement>(":scope > *", root)
+        let cancel = () => {}
+        const runNext = () => {
+          const section = queue.shift()
+          if (!section) return
+          context.add(() => setupSection(section))
+          cancel = whenIdle(runNext)
+        }
+        runNext() // the hero (only a cheap drift) is set up immediately
+
+        return () => cancel()
       })
 
       return () => mm.revert()
