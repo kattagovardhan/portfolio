@@ -9,17 +9,23 @@ export default function Services() {
           {/* Left Column */}
           <div className="flex flex-col lg:col-span-4">
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-0.5 w-6 bg-primary" />
+              <span data-rule className="h-0.5 w-6 bg-primary" />
               <span className="font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
                 Services
               </span>
             </div>
-            <h2 className="font-sans text-4xl leading-[1.1] font-bold tracking-tight text-foreground sm:text-[2.75rem]">
+            <h2
+              data-split
+              className="font-sans text-4xl leading-[1.1] font-bold tracking-tight text-foreground sm:text-[2.75rem]"
+            >
               What I can
               <br />
               build for you
             </h2>
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-foreground/65">
+            <p
+              data-reveal
+              className="mt-5 max-w-sm text-base leading-relaxed text-foreground/65"
+            >
               From high-converting websites to smart automation, I build
               practical digital solutions that help your business grow.
             </p>
@@ -27,6 +33,7 @@ export default function Services() {
               {Highlights.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
+                  data-reveal
                   className="flex items-center gap-3.5 rounded-full bg-primary/6 px-4 py-3 text-sm font-medium text-foreground"
                 >
                   <Icon
@@ -37,7 +44,7 @@ export default function Services() {
                 </li>
               ))}
             </ul>
-            <div className="mt-10">
+            <div data-reveal className="mt-10">
               <p className="mb-3.5 font-mono text-sm font-bold tracking-[0.12em] text-foreground/75 uppercase">
                 Tech I work with
               </p>
@@ -81,7 +88,10 @@ export default function Services() {
             {/* 3-Column Bento Grid */}
             <div className="relative z-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {/* Cell 1: Section Headline */}
-              <div className="flex items-center py-4 md:col-span-2 lg:col-span-1 lg:pr-2">
+              <div
+                data-reveal
+                className="flex items-center py-4 md:col-span-2 lg:col-span-1 lg:pr-2"
+              >
                 <h3 className="text-2xl leading-snug font-bold tracking-tight text-foreground sm:text-[1.75rem]">
                   Solutions tailored to your{" "}
                   <span className="text-primary">business goals.</span>
@@ -91,7 +101,8 @@ export default function Services() {
               {Service.map((service) => (
                 <div
                   key={service.title}
-                  className="group flex flex-col justify-between rounded-2xl border border-primary/15 bg-background p-6 text-foreground shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md hover:shadow-primary/5"
+                  data-reveal
+                  className="group flex flex-col justify-between rounded-2xl border border-primary/15 bg-background p-6 text-foreground shadow-xs transition-[translate,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md hover:shadow-primary/5"
                 >
                   <div>
                     <service.icon

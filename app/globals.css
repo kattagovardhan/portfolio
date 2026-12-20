@@ -137,6 +137,38 @@
   mix-blend-mode: normal;
 }
 
-html {
-  scroll-behavior: smooth;
+/*
+ * No `scroll-behavior: smooth` here: in-page anchors are eased by GSAP's
+ * ScrollToPlugin (hooks/use-page-motion.ts), which respects reduced motion.
+ * CSS smooth scrolling would fight it and ScrollTrigger.
+ */
+
+/* SplitText line masks: room for descenders/ascenders on tight leading. */
+.split-line-mask {
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+/*
+ * Intro start states (hero copy, navbar pills, hero background zoom). Applied
+ * before hydration only when JS is running (the `js` class is set inline in
+ * app/layout.tsx) and motion is allowed, so there is no flash before GSAP
+ * takes over. The failsafe makes items visible if the bundle never hydrates.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-hero-reveal],
+  .js [data-nav-reveal] > * {
+    visibility: hidden;
+    animation: hero-reveal-failsafe 0s 2.5s forwards;
+  }
+
+  .js [data-hero-settle] {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hero-reveal-failsafe {
+  to {
+    visibility: visible;
+  }
 }

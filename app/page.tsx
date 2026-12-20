@@ -5,10 +5,11 @@ import HowIWorkSection from "@/components/sections/how-i-work"
 import SelectedWork from "@/components/sections/selected-work"
 import Services from "@/components/sections/services"
 import Contact from "@/components/sections/contact"
+import PageMotion from "@/components/common/page-motion"
 
-export default function Page() {  
+export default function Page() {
   return (
-    <main>
+    <PageMotion>
       <Hero />
       <ProblemStatement />
       <Solution />
@@ -16,6 +17,6 @@ export default function Page() {
       <SelectedWork />
       <Services />
       <Contact />
-    </main>
+    </PageMotion>
   )
 }

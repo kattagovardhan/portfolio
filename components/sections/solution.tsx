@@ -6,14 +6,17 @@ export default function Solution() {
       <div className="mx-auto max-w-6xl px-6">
         {/* Eyebrow + Short Accent Rule */}
         <div className="mb-4 flex items-center gap-3">
-          <span className="h-0.5 w-6 bg-primary" />
+          <span data-rule className="h-0.5 w-6 bg-primary" />
           <span className="font-mono text-xs font-semibold tracking-wider text-primary uppercase">
             The Solution
           </span>
         </div>
 
         {/* Headline */}
-        <h2 className="max-w-2xl font-sans text-4xl leading-12 font-semibold tracking-tight text-foreground sm:text-5xl">
+        <h2
+          data-split
+          className="max-w-2xl font-sans text-4xl leading-12 font-semibold tracking-tight text-foreground sm:text-5xl"
+        >
           I can help you overcome these{" "}
           <span className="text-primary">challenges.</span>
         </h2>
@@ -21,7 +24,7 @@ export default function Solution() {
         {/* 5-Column Solution Strip */}
         <div className="mt-14 grid grid-cols-1 gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {SolutionItem.map((item) => (
-            <div key={item.num}>
+            <div key={item.num} data-reveal>
               <div className="bg-linear-to-b from-primary via-primary/70 to-primary-foreground bg-clip-text font-mono text-6xl font-extrabold tracking-tight text-transparent select-none sm:text-7xl">
                 {item.num}
               </div>
