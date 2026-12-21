@@ -3,7 +3,7 @@ import CTAButton from "../common/cta-button"
 import HeroBackground from "../common/hero-background"
 import { buttonVariants } from "../ui/button"
 import Link from "next/link"
-import { heroHighlights, SHOW_WORK } from "@/lib/constants"
+import { heroHighlights } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 import { Fragment, type CSSProperties } from "react"
 
@@ -75,13 +75,13 @@ export default function Hero() {
               icon={MoveUpRight}
             />
             <Link
-              href={SHOW_WORK ? "#work" : "/service"}
+              href={"/service"}
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "h-12 rounded-full border-2 border-foreground/40 px-8"
               )}
             >
-              {SHOW_WORK ? "View Work" : "View Services"}
+              {"View Work"}
             </Link>
           </div>
           <div
