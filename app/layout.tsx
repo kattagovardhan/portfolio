@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s — Govardhan Katta",
   },
   description:
-    "I design and develop high-performing websites, web & mobile applications, and AI automations for growing businesses.",
+    "Freelance web developer building fast websites, web and mobile apps, and AI automations that help growing businesses win more customers and save time.",
   // Titles, descriptions and the preview image (app/opengraph-image.jpg) are
   // filled in per page.
   openGraph: { type: "website", siteName: "Govardhan Katta", locale: "en_IN" },

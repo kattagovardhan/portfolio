@@ -6,9 +6,9 @@ import PageMotion from "@/components/common/page-motion"
 import { Service } from "@/lib/constants"
 
 export const metadata: Metadata = {
-  title: "Services and pricing",
+  title: "Website, App and AI Automation Pricing",
   description:
-    "Landing pages, websites, apps, AI automation and maintenance: what's included, how long each takes and where prices start.",
+    "Landing pages, websites, apps, AI automation and maintenance for growing businesses. See what's included, how long each takes and where prices start.",
   alternates: { canonical: "/service" },
 }
 

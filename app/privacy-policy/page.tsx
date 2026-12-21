@@ -4,7 +4,7 @@ import { PersonalDetails } from "@/lib/constants"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "What information this website handles, who receives it and how to have it deleted.",
+    "What information Govardhan Katta's website handles, who receives it when you get in touch, how long messages are kept and how to have yours deleted.",
   alternates: { canonical: "/privacy-policy" },
 }
 

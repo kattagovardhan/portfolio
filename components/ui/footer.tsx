@@ -39,9 +39,9 @@ export default function Footer() {
           >
             {FooterGroups.map((group) => (
               <div key={group.title}>
-                <h3 className="mb-8 font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
+                <h2 className="mb-8 font-mono text-xs font-bold tracking-[0.14em] text-primary uppercase">
                   {group.title}
-                </h3>
+                </h2>
 
                 <ul className="space-y-2">
                   {group.links.map((link) => (

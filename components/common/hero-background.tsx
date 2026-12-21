@@ -9,15 +9,12 @@ import Image from "next/image"
 //   bottom edge; from `lg` up it fills the hero and fades behind the copy.
 export default function HeroBackground() {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46svh] overflow-hidden lg:h-full"
-    >
+    <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46svh] overflow-hidden lg:h-full">
       <div data-drift="12" className="absolute inset-0">
         <div data-hero-settle className="absolute inset-0">
           <Image
             src="/hero_background.webp"
-            alt=""
+            alt="Govardhan Katta sitting at a desk and working on a laptop"
             fill
             priority
             quality={75}
