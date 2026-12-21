@@ -6,7 +6,7 @@ Personal portfolio website for **Govardhan Katta** (Web Developer & AI Automatio
 
 ## Features
 
-- **Landing Architecture:** Structured around seven core sections—Hero, Problem Statement, Solution, How I Work, Selected Work, Services, and Contact.
+- **Landing Architecture:** Structured around eight core sections—Hero, Problem Statement, Services, How I Work, Selected Work, About, FAQ, and Contact.
 - **Interactive Project Brief Flow:** A 5-step guided intake form powered by `@stepperize/react` (`service` → `stage` → `timeline` → `budget` → `connect`) that builds a personalized inquiry message and routes directly to WhatsApp, LinkedIn, Instagram, or clipboard copy.
 - **Motion & Visual Effects:** Animated UI elements powered by `motion`, `tw-animate-css`, and custom perspective/isometric visual components.
 - **Local Variable Fonts:** Self-hosted `Plus Jakarta Sans` (`--font-sans`) and `JetBrains Mono` (`--font-mono`) via `next/font/local`.
@@ -38,7 +38,7 @@ Personal portfolio website for **Govardhan Katta** (Web Developer & AI Automatio
 │   └── page.tsx             # Home page composing all portfolio sections
 ├── components/
 │   ├── common/              # Shared visuals & UI (CTA button, hero background, grids, process steps)
-│   ├── sections/            # Page sections (hero, problem-statement, solution, how-i-work, selected-work, services, contact)
+│   ├── sections/            # Page sections (hero, problem-statement, services, how-i-work, selected-work, about, faq, contact)
 │   ├── ui/                  # shadcn/ui primitives, footer, animated theme toggler
 │   ├── navbar.tsx           # Floating pill navigation bar
 │   └── theme-provider.tsx   # Theme context wrapper

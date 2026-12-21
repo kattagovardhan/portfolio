@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, ExternalLink } from "lucide-react"
-import { useRef, useState } from "react"
+import { useRef, useState, type CSSProperties } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { selectedProjects } from "@/lib/constants"
@@ -58,6 +58,47 @@ function ProjectPreview({
   )
 }
 
+function ProjectCard({
+  project,
+}: {
+  project: (typeof selectedProjects)[number]
+}) {
+  return (
+    <>
+      <ProjectPreview project={project} />
+      <div className="mt-7 grid gap-5 border-t border-foreground/10 pt-5 sm:grid-cols-[1fr_auto] sm:items-start">
+        <div>
+          <p className="font-mono text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+            {project.category}
+          </p>
+          <h3 className="mt-2 text-2xl font-semibold tracking-tight">
+            {project.title}
+          </h3>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+            {project.shortDescription}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
+          {project.technologies.map((tech) => (
+            <Badge variant={"secondary"} key={tech}>
+              {tech}
+            </Badge>
+          ))}
+          <Button variant={"outline"}>
+            <Link
+              href={project.caseStudyUrl ?? "/work"}
+              className="flex items-center gap-1 text-sm font-medium hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              View project <ExternalLink className="size-3.5" />
+            </Link>
+          </Button>
+        </div>
+      </div>
+      <p className="sr-only">{project.detailedDescription}</p>
+    </>
+  )
+}
+
 export default function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
@@ -100,20 +141,24 @@ export default function SelectedWork() {
         })
       })
 
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => {
-          const next = Math.min(
-            selectedProjects.length - 1,
-            Math.floor(self.progress * selectedProjects.length)
-          )
-          if (next === activeRef.current) return
-          activeRef.current = next
-          swapTo(next)
-        },
+      const mm = gsap.matchMedia()
+      mm.add("(min-width: 1024px)", () => {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            const next = Math.min(
+              selectedProjects.length - 1,
+              Math.floor(self.progress * selectedProjects.length)
+            )
+            if (next === activeRef.current) return
+            activeRef.current = next
+            swapTo(next)
+          },
+        })
       })
+      return () => mm.revert()
     },
     { scope: sectionRef }
   )
@@ -156,29 +201,32 @@ export default function SelectedWork() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-background"
-      style={{ minHeight: `${selectedProjects.length * 100}vh` }}
+      className="relative bg-background lg:min-h-(--work-height)"
+      style={
+        {
+          "--work-height": `${selectedProjects.length * 100}vh`,
+        } as CSSProperties
+      }
     >
-      <div className="sticky top-0 flex min-h-screen items-center py-24">
+      <div className="flex items-center py-20 lg:sticky lg:top-0 lg:min-h-screen lg:py-24">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-[0.72fr_1.55fr_0.7fr] lg:items-center lg:gap-14">
           <div className="self-center">
             <p className="mb-5 flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.24em] text-primary uppercase">
               <span data-rule className="h-px w-6 bg-primary" />
-              Selected Work
+              My Work
             </p>
             <h2
               data-split
               className="max-w-sm font-sans text-4xl leading-[1.08] font-semibold tracking-tight sm:text-5xl"
             >
-              Real solutions for{" "}
-              <span className="text-primary">real businesses</span>.
+              Selected <span className="text-primary">projects.</span>
             </h2>
             <p
               data-reveal
               className="mt-6 max-w-sm text-sm leading-6 text-muted-foreground sm:text-base"
             >
-              A selection of projects that showcase how I transform ideas into
-              thoughtful websites, custom applications, and digital experiences.
+              Websites, custom applications and automations, from first idea to
+              finished product.
             </p>
             <Link
               href="/work"
@@ -192,46 +240,26 @@ export default function SelectedWork() {
             </Link>
           </div>
 
+          {/* Below lg every project is listed; from lg they swap on scroll. */}
+          <ul className="flex flex-col gap-16 lg:hidden">
+            {selectedProjects.map((item) => (
+              <li key={item.id} data-reveal>
+                <ProjectCard project={item} />
+              </li>
+            ))}
+          </ul>
+
           {/* The page reveal animates this wrapper; the card swap animates
               the inner card, so the two never share an element. */}
-          <div data-reveal className="min-w-0">
+          <div data-reveal className="min-w-0 max-lg:hidden">
             <div ref={cardRef}>
-              <ProjectPreview project={project} />
-              <div className="mt-7 grid gap-5 border-t border-foreground/10 pt-5 sm:grid-cols-[1fr_auto] sm:items-start">
-                <div>
-                  <p className="font-mono text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-                    {project.category}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-semibold tracking-tight">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-                    {project.shortDescription}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-                  {project.technologies.map((tech) => (
-                    <Badge variant={"secondary"} key={tech}>
-                      {tech}
-                    </Badge>
-                  ))}
-                  <Button variant={"outline"}>
-                    <Link
-                      href={project.caseStudyUrl ?? "/work"}
-                      className="flex items-center gap-1 text-sm font-medium hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    >
-                      View project <ExternalLink className="size-3.5" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-              <p className="sr-only">{project.detailedDescription}</p>
+              <ProjectCard project={project} />
             </div>
           </div>
 
           <nav
             aria-label="Selected projects"
-            className="self-center border-l border-foreground/10 pl-5"
+            className="self-center border-l border-foreground/10 pl-5 max-lg:hidden"
           >
             <ol className="flex flex-col gap-5">
               {selectedProjects.map((item, index) => {

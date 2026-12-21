@@ -6,7 +6,7 @@ Personal portfolio site built with Next.js `16.4.6` (App Router), React `19.3.1`
 
 - `app/` — App Router entry (`layout.tsx`, `page.tsx`, `globals.css`, `favicon.ico`) and self-hosted variable fonts in `app/fonts/` (`Plus Jakarta Sans`, `JetBrains Mono`).
 - `components/` — Top-level UI shell (`navbar.tsx`, `theme-provider.tsx`).
-- `components/sections/` — Landing page sections (`hero.tsx`, `problem-statement.tsx`, `solution.tsx`, `how-i-work.tsx`, `selected-work.tsx`, `services.tsx`, `contact.tsx`).
+- `components/sections/` — Landing page sections (`hero.tsx`, `problem-statement.tsx`, `services.tsx`, `how-i-work.tsx`, `selected-work.tsx`, `about.tsx`, `faq.tsx`, `contact.tsx`).
 - `components/common/` — Shared visual/interactive elements (`cta-button.tsx`, `hero-background.tsx`, `IsometricCubes.tsx`, `PerspectiveGrid.tsx`, `process-circle.tsx`, `process-steps.tsx`).
 - `components/ui/` — shadcn/ui primitives (`badge.tsx`, `button.tsx`), `animated-theme-toggler.tsx`, and `footer.tsx`.
 - `lib/` — Centralized portfolio content and options (`constants.ts`), shared TypeScript types (`types.ts`), and class-name helper (`utils.ts`).

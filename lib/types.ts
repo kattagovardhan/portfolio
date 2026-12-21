@@ -26,13 +26,6 @@ export type PSCardsType = {
   variant: CubeVariant
 }
 
-export type SolutionItemType = {
-  num: string
-  title: string
-  description: string
-  highlighted?: boolean
-}
-
 export type ProcessStepsTypes = {
   number: string
   title: string
@@ -55,6 +48,9 @@ export type ServiceItem = {
   title: string
   description: string
   icon: LucideIcon
+  includes: string[]
+  timeline: string
+  price: string
 }
 
 export type Answers = {

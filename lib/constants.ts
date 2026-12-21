@@ -3,7 +3,6 @@ import {
   NavItem,
   ProcessStepsTypes,
   PSCardsType,
-  SolutionItemType,
   SelectedProject,
   ServiceItem,
   Answers,
@@ -30,6 +29,7 @@ export const PersonalDetails = {
   whatsappNumber: "918309520528",
   linkedinUsername: "govardhan-katta",
   instagramUsername: "thegovardhankatta",
+  githubUsername: "kattagovardhan",
 }
 
 export const NavItems: NavItem[] = [
@@ -62,39 +62,6 @@ export const PSCards: PSCardsType[] = [
     title: "Technology that doesn't scale",
     desc: "Off-the-shelf solutions don't always fit your actual business needs.",
     variant: "stacked" as const,
-  },
-]
-
-export const SolutionItem: SolutionItemType[] = [
-  {
-    num: "01",
-    title: "Conversion-Focused Websites",
-    description:
-      "Turn your visitors into customers with clean, fast, and purposeful designs.",
-  },
-  {
-    num: "02",
-    title: "Workflow Automation",
-    description:
-      "Eliminate repetitive tasks and save hours every week with custom solutions.",
-  },
-  {
-    num: "03",
-    title: "Scalable Solutions",
-    description:
-      "Build flexible and future-ready applications that grow with your business.",
-  },
-  {
-    num: "04",
-    title: "Seamless Integrations",
-    description:
-      "Connect your tools and data into one smooth, efficient workflow.",
-  },
-  {
-    num: "05",
-    title: "Ongoing Support",
-    description:
-      "Get reliable, long-term support to keep everything running smoothly.",
   },
 ]
 
@@ -175,36 +142,103 @@ export const Highlights = [
   { icon: Headphones, label: "Ongoing support & maintenance" },
 ]
 
+// Prices and timelines are public commitments: keep them in step with `Faqs`.
 export const Service: ServiceItem[] = [
   {
     title: "Landing Pages",
-    description:
-      "High-converting, focused pages to turn visitors into customers.",
+    description: "One focused page that turns visitors into enquiries.",
     icon: AppWindow,
+    includes: [
+      "Design and development",
+      "Mobile layout and fast loading",
+      "WhatsApp or email enquiry form",
+    ],
+    timeline: "1–2 weeks",
+    price: "From ₹5,000",
   },
   {
     title: "Custom Websites",
-    description:
-      "Tailored, scalable websites that fit your brand and business needs.",
+    description: "A multi-page site built around your brand and customers.",
     icon: Layers,
+    includes: [
+      "Up to 5 custom pages",
+      "Basic SEO and analytics setup",
+      "Domain and hosting setup",
+    ],
+    timeline: "2–4 weeks",
+    price: "From ₹15,000",
   },
   {
     title: "App Development",
-    description:
-      "Modern web and mobile applications that solve real business problems.",
+    description: "Web and mobile apps that fit the way your business works.",
     icon: SmartphoneIcon,
+    includes: [
+      "User accounts and secure login",
+      "Database and admin dashboard",
+      "Launch and handover",
+    ],
+    timeline: "4–8 weeks",
+    price: "From ₹30,000",
   },
   {
     title: "AI Automation",
-    description:
-      "Automate repetitive work, streamline operations, and save valuable time.",
+    description: "Hand repetitive work to a system that runs on its own.",
     icon: Sparkles,
+    includes: [
+      "One workflow mapped and automated",
+      "Connected to the tools you use",
+      "Testing and a short walkthrough",
+    ],
+    timeline: "1–3 weeks",
+    price: "From ₹10,000",
   },
   {
     title: "Web or App Maintenance",
-    description:
-      "Keep your website or app secure, up-to-date, and running smoothly.",
+    description: "Keep your site or app secure, current and running smoothly.",
     icon: Wrench,
+    includes: ["Updates and backups", "Bug fixes", "Small content changes"],
+    timeline: "Monthly",
+    price: "From ₹1,500/month",
+  },
+]
+
+export const AboutFacts = [
+  { label: "Background", value: "Computer Science graduate" },
+  { label: "Interfaces", value: "React, Next.js, TypeScript, Tailwind CSS" },
+  { label: "Backend", value: "Node.js, Express, REST APIs, authentication" },
+  { label: "Data and hosting", value: "MongoDB, MySQL, Redis, Docker, AWS" },
+]
+
+export const Faqs = [
+  {
+    question: "How does payment work?",
+    answer:
+      "You get a fixed quote before any work starts. Half is paid upfront, and the other half when the project is ready to launch.",
+  },
+  {
+    question: "How long will my project take?",
+    answer:
+      "Most landing pages take 1–2 weeks and websites take 2–4 weeks. Apps and automations depend on what's needed, so your quote will include a timeline.",
+  },
+  {
+    question: "What if I want changes?",
+    answer:
+      "Two rounds of revisions are included. If you want something new added later, I'll quote for it before starting.",
+  },
+  {
+    question: "What happens after launch?",
+    answer:
+      "I fix any bugs in the work I delivered free for 30 days. After that, you can choose a monthly maintenance plan or manage it yourself.",
+  },
+  {
+    question: "What do you need from me?",
+    answer:
+      "Your logo, text and photos if you have them, plus a few examples of sites or apps you like. If you're starting from nothing, a short description of your business is enough.",
+  },
+  {
+    question: "Will I own the finished work?",
+    answer:
+      "Yes. Once the final payment is made, the code, content and accounts for your project are yours.",
   },
 ]
 
@@ -255,6 +289,8 @@ export const FooterGroups = [
       { label: "Home", href: "/" },
       { label: "My work", href: "/#work" },
       { label: "How I work", href: "/#how-i-work" },
+      { label: "About", href: "/#about" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {
