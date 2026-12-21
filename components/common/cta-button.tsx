@@ -10,7 +10,7 @@ export default function CTAButton({
   const isCircle = variant === "circle"
 
   return (
-    <Link href={"#contact"}>
+    <Link href="/#contact">
       <Button className="group flex h-12 items-center justify-between gap-5 rounded-full bg-primary pr-1.5 pl-6 text-background hover:bg-primary/90">
         <span className="text-sm font-semibold tracking-tight">{text}</span>
 

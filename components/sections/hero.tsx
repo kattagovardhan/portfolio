@@ -29,16 +29,16 @@ export default function Hero() {
     <section className="min-h-screen w-full overflow-hidden">
       <HeroBackground />
 
-      <div className="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 pt-28 pb-10">
-        <div className="flex max-w-xl flex-col gap-4">
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col px-6 pt-[42svh] pb-10 lg:justify-center lg:pt-28">
+        <div className="flex max-w-xl flex-col gap-4 lg:max-w-lg">
           <p
             data-intro
             style={delay(100)}
-            className="font-mono text-sm tracking-[0.3em] text-foreground/40 uppercase"
+            className="font-mono text-xs tracking-[0.12em] text-foreground/75 uppercase sm:text-sm sm:tracking-[0.2em]"
           >
             Web Developer & AI Automation Builder
           </p>
-          <h1 className="font-sans text-4xl leading-12 font-semibold tracking-tight">
+          <h1 className="font-sans text-3xl leading-10 font-semibold tracking-tight sm:text-4xl sm:leading-12">
             {HEADLINE.map((word, i) => (
               <Fragment key={word.text}>
                 <span className="intro-word-mask">
@@ -61,7 +61,7 @@ export default function Hero() {
           <p
             data-intro
             style={delay(380)}
-            className="font-semibold text-foreground/40"
+            className="font-medium text-foreground/80"
           >
             I design and develop high-performing digital solutions that help
             businesses establish their online presence, streamline operations

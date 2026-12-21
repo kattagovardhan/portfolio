@@ -1,7 +1,14 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { ArrowLeft, Check, Copy, MessageCircle, RotateCcw } from "lucide-react"
+import {
+  ArrowLeft,
+  Check,
+  Copy,
+  Mail,
+  MessageCircle,
+  RotateCcw,
+} from "lucide-react"
 import { Instagram, Linkedin } from "reicon-react"
 import { PersonalDetails, EmptyAnswers, Options } from "@/lib/constants"
 import { Answers } from "@/lib/types"
@@ -41,6 +48,7 @@ const contactFlow = defineStepper([
 export default function ContactForm() {
   const stepper = contactFlow.useStepper()
   const [answers, setAnswers] = useState<Answers>(EmptyAnswers)
+  const [details, setDetails] = useState("")
   const [copied, setCopied] = useState(false)
   const stepPanelRef = useRef<HTMLDivElement>(null)
   const lastStepIndex = useRef(stepper.index)
@@ -76,9 +84,18 @@ export default function ContactForm() {
   }
 
   // Build the personalized outreach message from chosen options
-  const generatedMessage = `Hi! I'm interested in building a ${answers.service}. Currently, it's ${answers.stage}, my target timeline is ${answers.timeline}, and my budget is ${answers.budget}. Would love to discuss how we can work together!`
+  const projectDetails = details.trim()
+  const generatedMessage = [
+    `Hi! I'm interested in ${answers.service}. ${answers.stage}. ${answers.timeline}, and ${answers.budget}.`,
+    projectDetails && `About the project: ${projectDetails}`,
+    "I'd love to discuss how we can work together!",
+  ]
+    .filter(Boolean)
+    .join("\n\n")
 
   const encodedMessage = encodeURIComponent(generatedMessage)
+  // Mail clients expect CRLF line breaks in a mailto body (RFC 6068).
+  const emailUrl = `mailto:${PersonalDetails.email}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(generatedMessage.replace(/\n/g, "\r\n"))}`
 
   const copyToClipboard = async () => {
     try {
@@ -200,6 +217,27 @@ export default function ContactForm() {
           ),
           connect: () => (
             <div className="space-y-6">
+              <div>
+                <label
+                  htmlFor="project-details"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Project details{" "}
+                  <span className="font-normal text-muted-foreground">
+                    (optional)
+                  </span>
+                </label>
+                <textarea
+                  id="project-details"
+                  value={details}
+                  onChange={(event) => setDetails(event.target.value)}
+                  rows={4}
+                  maxLength={600}
+                  placeholder="What does your business do, and what should this project achieve?"
+                  className="mt-2 w-full resize-y rounded-xl border border-border bg-background p-4 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:outline-none sm:text-sm"
+                />
+              </div>
+
               {/* Pre-built Message Preview Box */}
               <div className="rounded-xl border border-border bg-muted p-4">
                 <div className="mb-2 flex items-center justify-between">
@@ -224,7 +262,7 @@ export default function ContactForm() {
                     )}
                   </button>
                 </div>
-                <p className="text-sm leading-relaxed text-foreground">
+                <p className="text-sm leading-relaxed wrap-anywhere whitespace-pre-line text-foreground">
                   {generatedMessage}
                 </p>
               </div>
@@ -239,6 +277,14 @@ export default function ContactForm() {
                   <MessageCircle className="h-4 w-4" />
                   Send directly on WhatsApp
                 </button>
+
+                <a
+                  href={emailUrl}
+                  className="flex w-full items-center justify-center gap-2.5 rounded-full border border-border bg-background px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-muted"
+                >
+                  <Mail className="h-4 w-4 text-primary" />
+                  Send by email
+                </a>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <button
@@ -261,8 +307,8 @@ export default function ContactForm() {
                 </div>
 
                 <p className="pt-1 text-center text-xs text-muted-foreground">
-                  WhatsApp auto-fills the text. LinkedIn & Instagram copy it to
-                  your clipboard so you can paste immediately.
+                  WhatsApp and email fill in the text for you. LinkedIn &
+                  Instagram copy it to your clipboard so you can paste it.
                 </p>
               </div>
 

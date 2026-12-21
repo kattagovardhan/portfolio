@@ -135,7 +135,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
     { scope }
   )
 
-  // In-page anchors (#work, #contact): eased ScrollToPlugin scroll instead of
+  // In-page anchors (#work, /#contact): eased ScrollToPlugin scroll instead of
   // CSS smooth scrolling, which ignores prefers-reduced-motion and fights GSAP.
   // Capture phase so it runs before next/link handles the click.
   useEffect(() => {
@@ -145,8 +145,11 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         return
       }
       const link = (event.target as Element | null)?.closest("a")
-      const hash = link?.getAttribute("href")
-      if (!hash?.startsWith("#") || hash.length < 2) return
+      if (!link || link.target === "_blank") return
+      if (link.origin !== location.origin) return
+      if (link.pathname !== location.pathname) return
+      const hash = link.hash
+      if (hash.length < 2) return
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (!target) return
 

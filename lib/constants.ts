@@ -208,32 +208,36 @@ export const Service: ServiceItem[] = [
   },
 ]
 
+// Each `value` is a phrase used in the contact form's generated message.
 export const Options = {
   service: [
-    { value: "High-Converting Website", label: "High-Converting Website" },
-    { value: "Full-Stack Web App", label: "Full-Stack Web App" },
-    { value: "AI Workflow Automation", label: "AI Workflow Automation" },
-    { value: "Website Redesign & Speed Fix", label: "Redesign & Optimization" },
+    { value: "a high-converting website", label: "High-Converting Website" },
+    { value: "a full-stack web app", label: "Full-Stack Web App" },
+    { value: "an AI workflow automation", label: "AI Workflow Automation" },
+    {
+      value: "a website redesign and speed fix",
+      label: "Redesign & Optimization",
+    },
   ],
   stage: [
-    { value: "just an idea right now", label: "Just an idea" },
-    { value: "designs or specs ready", label: "Designs / specs ready" },
+    { value: "It's just an idea right now", label: "Just an idea" },
+    { value: "I have designs or specs ready", label: "Designs / specs ready" },
     {
-      value: "an existing product that needs upgrades",
+      value: "I have an existing product that needs upgrades",
       label: "Existing site / app",
     },
   ],
   timeline: [
-    { value: "ASAP (within 2 weeks)", label: "ASAP (1–2 weeks)" },
-    { value: "this month", label: "This month" },
-    { value: "flexible / exploring options", label: "Flexible" },
+    { value: "I'd like it done within 2 weeks", label: "ASAP (1–2 weeks)" },
+    { value: "I'd like it done this month", label: "This month" },
+    { value: "My timeline is flexible", label: "Flexible" },
   ],
   budget: [
-    { value: "under ₹25,000", label: "Under ₹25,000" },
-    { value: "₹25,000 – ₹75,000", label: "₹25,000 – ₹75,000" },
-    { value: "₹75,000 – ₹1,50,000", label: "₹75,000 – ₹1,50,000" },
-    { value: "₹1,50,000+", label: "₹1,50,000+" },
-    { value: "not sure yet, open to discussing", label: "Not sure yet" },
+    { value: "my budget is under ₹25,000", label: "Under ₹25,000" },
+    { value: "my budget is ₹25,000 – ₹75,000", label: "₹25,000 – ₹75,000" },
+    { value: "my budget is ₹75,000 – ₹1,50,000", label: "₹75,000 – ₹1,50,000" },
+    { value: "my budget is ₹1,50,000+", label: "₹1,50,000+" },
+    { value: "I'm open to discussing the budget", label: "Not sure yet" },
   ],
 }
 
@@ -249,16 +253,16 @@ export const FooterGroups = [
     title: "Explore",
     links: [
       { label: "Home", href: "/" },
-      { label: "My work", href: "#work" },
-      { label: "How I work", href: "#how-i-work" },
+      { label: "My work", href: "/#work" },
+      { label: "How I work", href: "/#how-i-work" },
     ],
   },
   {
     title: "Services",
     links: [
-      { label: "Web development", href: "#contact" },
-      { label: "Custom applications", href: "#contact" },
-      { label: "AI automation", href: "#contact" },
+      { label: "Web development", href: "/#contact" },
+      { label: "Custom applications", href: "/#contact" },
+      { label: "AI automation", href: "/#contact" },
     ],
   },
   {
@@ -272,7 +276,7 @@ export const FooterGroups = [
         label: "Instagram",
         href: `https://ig.me/m/${PersonalDetails.instagramUsername}`,
       },
-      { label: "Start a project", href: "#contact" },
+      { label: "Start a project", href: "/#contact" },
     ],
   },
   {
