@@ -95,9 +95,9 @@ export default function NavBar() {
       className="fixed top-6 left-1/2 z-50 flex w-[90%] max-w-6xl -translate-x-1/2 items-center justify-between"
     >
       <Link href="/" onClick={closeMenu} className={navPillStyles}>
-        <h1 className="text-lg whitespace-nowrap md:text-xl">
+        <span className="text-lg whitespace-nowrap md:text-xl">
           {PersonalDetails.Name}
-        </h1>
+        </span>
       </Link>
 
       <ul className={`${navPillStyles} gap-2 text-foreground/60 max-md:hidden`}>

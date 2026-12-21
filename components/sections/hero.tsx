@@ -1,9 +1,10 @@
 import { MoveUpRight } from "lucide-react"
 import CTAButton from "../common/cta-button"
 import HeroBackground from "../common/hero-background"
-import { Button } from "../ui/button"
+import { buttonVariants } from "../ui/button"
 import Link from "next/link"
-import { heroHighlights } from "@/lib/constants"
+import { heroHighlights, SHOW_WORK } from "@/lib/constants"
+import { cn } from "@/lib/utils"
 import { Fragment, type CSSProperties } from "react"
 
 // Intro delay for a [data-intro] element (see globals.css).
@@ -73,15 +74,14 @@ export default function Hero() {
               variant="circle"
               icon={MoveUpRight}
             />
-            <Link href={"#work"}>
-              <Button
-                variant={"outline"}
-                className={
-                  "h-12 rounded-full border-2 border-foreground/40 px-8"
-                }
-              >
-                View Work
-              </Button>
+            <Link
+              href={SHOW_WORK ? "#work" : "/service"}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "h-12 rounded-full border-2 border-foreground/40 px-8"
+              )}
+            >
+              {SHOW_WORK ? "View Work" : "View Services"}
             </Link>
           </div>
           <div

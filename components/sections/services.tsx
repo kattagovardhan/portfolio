@@ -1,4 +1,5 @@
-import { Check } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Check } from "lucide-react"
 import { Highlights, Service } from "@/lib/constants"
 import { Database, Nextjs, Nodejs, React, Typescript } from "reicon-react"
 
@@ -48,6 +49,14 @@ export default function Services() {
                 </li>
               ))}
             </ul>
+            <Link
+              data-reveal
+              href="/service"
+              className="mt-6 inline-flex w-fit items-center gap-2 py-1 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Compare services in detail
+              <ArrowRight className="size-4" />
+            </Link>
             <div data-reveal className="mt-10">
               <p className="mb-3.5 font-mono text-sm font-bold tracking-[0.12em] text-foreground/75 uppercase">
                 Tech I work with

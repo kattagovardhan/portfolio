@@ -44,7 +44,7 @@ export default function Contact() {
               </p>
             </div>
             <a
-              href={"tel:" + PersonalDetails.whatsappNumber}
+              href={"tel:+" + PersonalDetails.whatsappNumber}
               className="group flex w-fit items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               <Phone className="size-4 text-primary" />

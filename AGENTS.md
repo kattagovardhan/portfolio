@@ -5,10 +5,10 @@ Personal portfolio site built with Next.js `16.4.6` (App Router), React `19.3.1`
 ## Project Overview & Key Directories
 
 - `app/` — App Router entry (`layout.tsx`, `page.tsx`, `globals.css`, `favicon.ico`) and self-hosted variable fonts in `app/fonts/` (`Plus Jakarta Sans`, `JetBrains Mono`).
-- `components/` — Top-level UI shell (`navbar.tsx`, `theme-provider.tsx`).
+- `components/` — Top-level UI shell (`navbar.tsx`).
 - `components/sections/` — Landing page sections (`hero.tsx`, `problem-statement.tsx`, `services.tsx`, `how-i-work.tsx`, `selected-work.tsx`, `about.tsx`, `faq.tsx`, `contact.tsx`).
 - `components/common/` — Shared visual/interactive elements (`cta-button.tsx`, `hero-background.tsx`, `IsometricCubes.tsx`, `PerspectiveGrid.tsx`, `process-circle.tsx`, `process-steps.tsx`).
-- `components/ui/` — shadcn/ui primitives (`badge.tsx`, `button.tsx`), `animated-theme-toggler.tsx`, and `footer.tsx`.
+- `components/ui/` — shadcn/ui primitives (`badge.tsx`, `button.tsx`) and `footer.tsx`.
 - `lib/` — Centralized portfolio content and options (`constants.ts`), shared TypeScript types (`types.ts`), and class-name helper (`utils.ts`).
 - `hooks/` — Custom React hooks (currently empty; contains `.gitkeep`).
 - `public/` — Static assets (currently `hero_background.webp`).
@@ -38,7 +38,7 @@ Package manager: `npm` (`package-lock.json` is committed).
   - Components are `PascalCase` (typically `export default function`).
   - Types live in `lib/types.ts` as `PascalCase` `type` aliases; portfolio data/copy belongs in `lib/constants.ts`.
 - **Styling:** Tailwind CSS v4 tokens are defined in `app/globals.css`; merge class names with `cn` from `@/lib/utils`.
-- **Error Handling:** Browser-only APIs degrade gracefully using local `try/catch` or `.catch(() => {})` (e.g., clipboard writes in `components/sections/contact.tsx`, View Transitions in `components/ui/animated-theme-toggler.tsx`). **TODO:** Define API/error-boundary conventions (`error.tsx`, route handlers) if backend endpoints are added.
+- **Error Handling:** Browser-only APIs degrade gracefully using local `try/catch` or `.catch(() => {})` (e.g., clipboard writes in `components/sections/contact-form.tsx`). **TODO:** Define API/error-boundary conventions (`error.tsx`, route handlers) if backend endpoints are added.
 
 ## Boundaries & Do-Not-Touch Areas
 

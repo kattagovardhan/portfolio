@@ -45,7 +45,9 @@ export type SelectedProject = {
 }
 
 export type ServiceItem = {
+  slug: string
   title: string
+  goodFor: string
   description: string
   icon: LucideIcon
   includes: string[]

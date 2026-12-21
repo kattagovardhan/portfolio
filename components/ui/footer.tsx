@@ -2,8 +2,6 @@ import Link from "next/link"
 
 import { FooterGroups, PersonalDetails } from "@/lib/constants"
 
-
-
 export default function Footer() {
   return (
     <footer className="border-t-2 border-t-foreground/20 bg-background text-foreground">
@@ -50,7 +48,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className=" whitespace-nowrap text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
+                        className="text-sm whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-primary"
                       >
                         {link.label}
                       </Link>

@@ -145,7 +145,10 @@ export const Highlights = [
 // Prices and timelines are public commitments: keep them in step with `Faqs`.
 export const Service: ServiceItem[] = [
   {
+    slug: "landing-pages",
     title: "Landing Pages",
+    goodFor:
+      "A good fit if you're launching an offer, running a campaign or sending people from social media to one clear action.",
     description: "One focused page that turns visitors into enquiries.",
     icon: AppWindow,
     includes: [
@@ -157,7 +160,10 @@ export const Service: ServiceItem[] = [
     price: "From ₹5,000",
   },
   {
+    slug: "websites",
     title: "Custom Websites",
+    goodFor:
+      "A good fit if customers look you up before they call, or your current site is slow, dated or hard to use on a phone.",
     description: "A multi-page site built around your brand and customers.",
     icon: Layers,
     includes: [
@@ -169,7 +175,10 @@ export const Service: ServiceItem[] = [
     price: "From ₹15,000",
   },
   {
+    slug: "apps",
     title: "App Development",
+    goodFor:
+      "A good fit if spreadsheets and off-the-shelf tools no longer match how you work, or you have a product idea to launch.",
     description: "Web and mobile apps that fit the way your business works.",
     icon: SmartphoneIcon,
     includes: [
@@ -181,7 +190,10 @@ export const Service: ServiceItem[] = [
     price: "From ₹30,000",
   },
   {
+    slug: "ai-automation",
     title: "AI Automation",
+    goodFor:
+      "A good fit if your team keeps copying data between tools, answering the same questions or sorting enquiries by hand.",
     description: "Hand repetitive work to a system that runs on its own.",
     icon: Sparkles,
     includes: [
@@ -193,7 +205,10 @@ export const Service: ServiceItem[] = [
     price: "From ₹10,000",
   },
   {
+    slug: "maintenance",
     title: "Web or App Maintenance",
+    goodFor:
+      "A good fit if you already have a website or app and want someone reliable to look after it.",
     description: "Keep your site or app secure, current and running smoothly.",
     icon: Wrench,
     includes: ["Updates and backups", "Bug fixes", "Small content changes"],
@@ -296,9 +311,11 @@ export const FooterGroups = [
   {
     title: "Services",
     links: [
-      { label: "Web development", href: "/#contact" },
-      { label: "Custom applications", href: "/#contact" },
-      { label: "AI automation", href: "/#contact" },
+      { label: "Landing pages", href: "/service#landing-pages" },
+      { label: "Websites", href: "/service#websites" },
+      { label: "Apps", href: "/service#apps" },
+      { label: "AI automation", href: "/service#ai-automation" },
+      { label: "Maintenance", href: "/service#maintenance" },
     ],
   },
   {

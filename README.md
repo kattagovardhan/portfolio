@@ -22,7 +22,7 @@ Personal portfolio website for **Govardhan Katta** (Web Developer & AI Automatio
 | **Language** | [TypeScript 5](https://www.typescriptlang.org/) |
 | **Styling & UI** | [Tailwind CSS v4](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/) (`base-maia`), [`@base-ui/react`](https://base-ui.com/) |
 | **Icons & Animation** | [`lucide-react`](https://lucide.dev/), `reicon-react`, [`motion`](https://motion.dev/), `tw-animate-css` |
-| **Forms & Utilities** | [`@stepperize/react`](https://stepperize.vercel.app/), `next-themes`, `class-variance-authority` |
+| **Forms & Utilities** | [`@stepperize/react`](https://stepperize.vercel.app/), `class-variance-authority` |
 | **Tooling** | ESLint 9 (`eslint-config-next`), Prettier 3 (`prettier-plugin-tailwindcss`) |
 
 ---
@@ -39,9 +39,8 @@ Personal portfolio website for **Govardhan Katta** (Web Developer & AI Automatio
 ├── components/
 │   ├── common/              # Shared visuals & UI (CTA button, hero background, grids, process steps)
 │   ├── sections/            # Page sections (hero, problem-statement, services, how-i-work, selected-work, about, faq, contact)
-│   ├── ui/                  # shadcn/ui primitives, footer, animated theme toggler
-│   ├── navbar.tsx           # Floating pill navigation bar
-│   └── theme-provider.tsx   # Theme context wrapper
+│   ├── ui/                  # shadcn/ui primitives, footer
+│   └── navbar.tsx           # Floating pill navigation bar
 ├── lib/
 │   ├── constants.ts         # Portfolio copy, personal details, services, projects, contact options
 │   ├── types.ts             # Shared TypeScript interfaces
